@@ -26,12 +26,7 @@
         <p>مجموعة ألعاب ذهنية وترفيهية متنوعة. العب اللعبة اللي تحبها أو ادخل جولة عشوائية، واجمع الخبرة وافتح مستويات جديدة.</p>
         <div class="hero-actions"><button id="playButton" class="primary-btn">ابدأ جولة متنوعة <span>←</span></button></div><div class="play-note"><span>🎮</span> اختار لعبة من المجموعة أو العب جولة عشوائية</div>
       </div>
-      <div class="stats-row">
-        <div class="stat-card"><span class="stat-icon">🏆</span><div><b id="bestScore">0</b><small>أفضل نتيجة</small></div></div>
-        <div class="stat-card"><span class="stat-icon">🎮</span><div><b id="gamesPlayed">0</b><small>جولة مكتملة</small></div></div>
-        <div class="stat-card"><span class="stat-icon">✨</span><div><b id="totalXp">0</b><small>نقاط الخبرة</small></div></div>
-      </div>
-      <div class="section-heading"><div><span class="section-kicker">مكتبة الألعاب</span><h2>اختار اللعبة اللي تحبها</h2></div><span class="live-tag">6 ألعاب فردية</span></div>
+      <div class="section-heading solo-heading"><div><span class="section-kicker">العب الآن</span><h2>ألعاب سريعة وفردية</h2></div><span class="live-tag">6 ألعاب</span></div>
       <div class="game-grid">
         <button type="button" class="game-tile tile-purple" data-game="memory" aria-label="العب ذاكرة الألوان"><span class="tile-emoji">🎨</span><b>ذاكرة الألوان</b><small>تذكّر الترتيب</small></button>
         <button type="button" class="game-tile tile-blue" data-game="odd" aria-label="العب اكتشف المختلف"><span class="tile-emoji">👀</span><b>اكتشف المختلف</b><small>عينك تسبق الكل</small></button>
@@ -40,15 +35,20 @@
         <button type="button" class="game-tile tile-pink" data-game="pattern" aria-label="العب أكمل النمط"><span class="tile-emoji">🧩</span><b>أكمل النمط</b><small>اكتشف القاعدة</small></button>
         <button type="button" class="game-tile tile-yellow" data-game="math" aria-label="العب الحساب السريع"><span class="tile-emoji">➗</span><b>الحساب السريع</b><small>شغّل دماغك</small></button>
       </div>
-      <div class="section-heading multiplayer-heading"><div><span class="section-kicker">العب مع أصحابك</span><h2>ألعاب المنافسة</h2></div><span class="live-tag multiplayer-tag">قريبًا</span></div>
-      <p class="section-description">هنا هتقدر تتحدى أصحابك أونلاين، وتلعبوا نفس الطاولة في الوقت الحقيقي.</p>
+      <div class="section-heading multiplayer-heading"><div><span class="section-kicker">تحدَّ أصدقاءك</span><h2>ألعاب جماعية</h2></div><span class="live-tag multiplayer-tag">قريبًا</span></div>
+      <p class="section-description">ابدأ دلوقتي ضد الكمبيوتر. اللعب مع أصحابك أونلاين هيتضاف تدريجيًا بعد كده.</p>
       <div class="board-grid">
-        <article class="board-tile board-chess"><span class="board-emoji">♟️</span><div><b>الشطرنج</b><small>مواجهة واحد ضد واحد</small></div><span class="coming-soon">قريبًا</span></article>
-        <article class="board-tile board-domino"><span class="board-emoji">🁣</span><div><b>الدومينو</b><small>خطط حركتك واكسب الجولة</small></div><span class="coming-soon">قريبًا</span></article>
-        <article class="board-tile board-pool"><span class="board-emoji">🎱</span><div><b>البلياردو</b><small>تصويب ومنافسة مباشرة</small></div><span class="coming-soon">قريبًا</span></article>
-        <article class="board-tile board-backgammon"><span class="board-emoji">🎲</span><div><b>الطاولة</b><small>ذكاء وحظ وتخطيط</small></div><span class="coming-soon">قريبًا</span></article>
+        <button type="button" class="board-tile board-chess ai-board-tile" data-ai-game="chess"><span class="board-emoji">♟️</span><div><b>الشطرنج</b><small>العب ضد الكمبيوتر</small></div><span class="ready-tag">العب الآن</span></button>
+        <button type="button" class="board-tile board-domino ai-board-tile" data-ai-game="domino"><span class="board-emoji">🁣</span><div><b>الدومينو</b><small>العب ضد الكمبيوتر</small></div><span class="ready-tag">العب الآن</span></button>
+        <article class="board-tile board-pool"><span class="board-emoji">🎱</span><div><b>البلياردو</b><small>تصويب ومنافسة مباشرة</small></div><span class="coming-soon">لاحقًا</span></article>
+        <article class="board-tile board-backgammon"><span class="board-emoji">🎲</span><div><b>الطاولة</b><small>ذكاء وحظ وتخطيط</small></div><span class="coming-soon">لاحقًا</span></article>
       </div>
       <div class="challenge-note"><span>⚔️</span><div><b>تحداني</b><small>هتكون طريقة دعوة صاحبك للمنافسة داخل ألعاب الطاولة، مش في الألعاب الفردية.</small></div></div>
+      <div class="stats-row">
+        <div class="stat-card"><span class="stat-icon">🏆</span><div><b id="bestScore">0</b><small>أفضل نتيجة</small></div></div>
+        <div class="stat-card"><span class="stat-icon">🎮</span><div><b id="gamesPlayed">0</b><small>جولة مكتملة</small></div></div>
+        <div class="stat-card"><span class="stat-icon">✨</span><div><b id="totalXp">0</b><small>نقاط الخبرة</small></div></div>
+      </div>
       <footer>ذكي — مكتبة ألعابك، والمرح على مزاجك.</footer>
     </section>
 
@@ -66,6 +66,24 @@
       <div class="game-bottom"><span id="scoreLabel">النقاط: 0</span><span>ركّز… أنت قدّها!</span></div>
     </section>
 
+    <section id="aiGameScreen" class="screen ai-game-screen">
+      <div class="ai-game-top"><button id="aiBackButton" class="icon-btn" aria-label="العودة">→</button><div><b id="aiGameTitle">الشطرنج</b><small>منافسة ضد الكمبيوتر</small></div><button id="aiRestartButton" class="secondary-mini">لعبة جديدة</button></div>
+      <div id="chessPanel" class="ai-panel">
+        <div class="ai-status" id="chessStatus">دورك — أنت الأبيض</div>
+        <div id="chessBoard" class="chess-board" aria-label="رقعة الشطرنج"></div>
+        <div class="ai-help" id="chessHelp">اضغط على قطعة من قطعك ثم اختر المربع المضيء.</div>
+      </div>
+      <div id="dominoPanel" class="ai-panel" hidden>
+        <div class="ai-status" id="dominoStatus">دورك — اختر قطعة</div>
+        <div class="domino-score"><span>قطع الكمبيوتر: <b id="aiDominoCount">7</b></span><span>السحب: <b id="dominoBoneyardCount">14</b></span></div>
+        <div id="dominoChain" class="domino-chain"><span class="chain-empty">ابدأ أول قطعة هنا</span></div>
+        <div id="dominoEnds" class="domino-ends" hidden><button data-domino-end="left">الطرف الأيسر</button><button data-domino-end="right">الطرف الأيمن</button></div>
+        <div class="domino-hand-label">قطعك — اضغط على قطعة للعبها</div>
+        <div id="dominoHand" class="domino-hand"></div>
+        <div class="domino-actions"><button id="dominoDrawButton" class="secondary-mini">اسحب قطعة</button><button id="dominoPassButton" class="secondary-mini">مرّر الدور</button></div>
+        <div class="ai-help" id="dominoHelp">ابدأ بوضع أي قطعة على الطاولة.</div>
+      </div>
+    </section>
     <section id="resultScreen" class="screen result-screen">
       <div class="result-symbol">🏆</div><span class="section-kicker">انتهت الجولة</span><h1>أداء رائع<span class="accent">!</span></h1>
       <p>كل تحدي لعبته بيقوّي عقلك. جاهز تحاول تكسر رقمك؟</p>
@@ -77,6 +95,6 @@
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>\n  <script src="app.js"></script>\n  <script src="ai-games.js"></script>
 </body>
 </html>
