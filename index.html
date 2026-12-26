@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10152b">
+  <meta name="description" content="ذكي — اختبر ذاكرتك وسرعتك ومنطقك في تحديات قصيرة وممتعة.">
+  <title>ذكي | تحدّي عقلك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="ذكي - الرئيسية"><span class="brand-mark">ذ</span><span>ذكي<span class="brand-dot">.</span></span></a>
+      <div class="profile-chip"><span class="avatar">🧠</span><span><b id="levelLabel">المستوى 1</b><small id="xpLabel">0 نقطة خبرة</small></span></div>
+    </header>
+
+    <section id="homeScreen" class="screen active">
+      <div class="hero">
+        <div class="eyebrow"><span class="pulse"></span> ملعب العقول مفتوح</div>
+        <h1>عقلك أسرع<br>مما تتخيل<span class="accent">!</span></h1>
+        <p>ست ألعاب قصيرة تختبر تركيزك وذاكرتك وسرعة بديهتك. كل جولة تقرّبك من مستوى جديد.</p>
+        <div class="hero-actions"><button id="playButton" class="primary-btn">ابدأ اللعب <span>←</span></button><div class="play-note"><span>⚡</span> جولة من 5 تحديات</div></div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><span class="stat-icon">🏆</span><div><b id="bestScore">0</b><small>أفضل نتيجة</small></div></div>
+        <div class="stat-card"><span class="stat-icon">🎮</span><div><b id="gamesPlayed">0</b><small>جولة مكتملة</small></div></div>
+        <div class="stat-card"><span class="stat-icon">✨</span><div><b id="totalXp">0</b><small>نقاط الخبرة</small></div></div>
+      </div>
+      <div class="section-heading"><div><span class="section-kicker">اختبر مهاراتك</span><h2>ملعب التحديات</h2></div><span class="live-tag">6 ألعاب</span></div>
+      <div class="game-grid">
+        <article class="game-tile tile-purple"><span class="tile-emoji">🎨</span><b>ذاكرة الألوان</b><small>تذكّر الترتيب</small></article>
+        <article class="game-tile tile-blue"><span class="tile-emoji">👀</span><b>اكتشف المختلف</b><small>عينك تسبق الكل</small></article>
+        <article class="game-tile tile-orange"><span class="tile-emoji">⚡</span><b>سرعة الاستجابة</b><small>اضغط في اللحظة</small></article>
+        <article class="game-tile tile-green"><span class="tile-emoji">🔢</span><b>ترتيب الأرقام</b><small>رتّبها بسرعة</small></article>
+        <article class="game-tile tile-pink"><span class="tile-emoji">🧩</span><b>أكمل النمط</b><small>اكتشف القاعدة</small></article>
+        <article class="game-tile tile-yellow"><span class="tile-emoji">➗</span><b>الحساب السريع</b><small>شغّل دماغك</small></article>
+      </div>
+      <footer>ذكي — العب بعقلك، وخلّي التحدي يتكلم.</footer>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen">
+      <div class="game-topline"><button id="exitButton" class="icon-btn" aria-label="خروج">✕</button><div class="round-track" id="roundTrack"></div><span class="round-count" id="roundCount">1 / 5</span></div>
+      <div class="game-progress"><span id="timerBar"></span></div>
+      <div class="game-heading"><span id="gameCategory" class="game-category">تحدي الذاكرة</span><div class="timer-wrap"><span>⏱</span><b id="timerText">10</b></div></div>
+      <div class="challenge-card" id="challengeCard">
+        <div id="gameEmoji" class="challenge-emoji">🎨</div>
+        <h2 id="gameTitle">ذاكرة الألوان</h2>
+        <p id="gameInstruction">احفظ ترتيب الألوان ثم أعده بالترتيب الصحيح.</p>
+        <div id="gameArea" class="game-area"></div>
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+      </div>
+      <div class="game-bottom"><span id="scoreLabel">النقاط: 0</span><span>ركّز… أنت قدّها!</span></div>
+    </section>
+
+    <section id="resultScreen" class="screen result-screen">
+      <div class="result-symbol">🏆</div><span class="section-kicker">انتهت الجولة</span><h1>أداء رائع<span class="accent">!</span></h1>
+      <p>كل تحدي لعبته بيقوّي عقلك. جاهز تحاول تكسر رقمك؟</p>
+      <div class="result-score"><small>نتيجتك</small><strong id="finalScore">0</strong><span>نقطة</span></div>
+      <div class="result-stats"><div><b id="correctCount">0/5</b><small>إجابات صحيحة</small></div><div><b id="earnedXp">+0</b><small>خبرة مكتسبة</small></div><div><b id="newBest">—</b><small>أفضل نتيجة</small></div></div>
+      <button id="againButton" class="primary-btn full-btn">العب جولة جديدة <span>←</span></button>
+      <button id="homeButton" class="secondary-btn">العودة للرئيسية</button>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
