@@ -26,3 +26,27 @@
 .domino-hand .domino-tile.chosen{outline:3px solid var(--cyan);transform:translateY(-4px)}
 .domino-chain .domino-tile{flex:none}
 @media(max-width:420px){.domino-chain .domino-tile{width:61px;height:35px}.domino-chain .domino-tile.domino-vertical{width:37px;height:61px}.domino-chain .domino-pip{width:4px;height:4px}.domino-hand .domino-tile{width:38px;height:64px}.domino-hand .domino-tile .domino-pip{width:4px;height:4px}}
+
+
+/* Classic felt domino table and readable play states */
+#dominoPanel{padding:0 1px}
+.domino-chain{min-height:150px;max-height:42vh;overflow-y:auto;overflow-x:hidden;display:flex;flex-flow:row wrap;align-content:flex-start;align-items:center;justify-content:center;gap:7px 5px;padding:14px 10px;border:7px solid #6b4b2d;border-radius:20px;background:radial-gradient(ellipse at 50% 42%,#26734e 0%,#14583d 68%,#10452f 100%);box-shadow:inset 0 0 0 2px #a17a4d,inset 0 5px 22px #062c1d99,0 8px 18px #0005;direction:ltr;scrollbar-width:thin;scrollbar-color:#b38a55 #10452f}
+.domino-chain .domino-tile{flex:none}
+.domino-chain .domino-tile.domino-horizontal{width:60px;height:35px}
+.domino-chain .domino-tile.domino-vertical{width:36px;height:60px}
+.domino-hand{justify-content:center;gap:8px;min-height:78px;padding:8px 5px 4px}
+.domino-hand .domino-tile{background:linear-gradient(145deg,#fffef6,#e8ddc5);border:1px solid #d4c7a7;box-shadow:0 4px 0 #aa9a78,0 6px 10px #0004,inset 0 1px 2px #fff}
+.domino-hand .domino-tile.unplayable,.domino-hand .domino-tile:disabled{background:linear-gradient(145deg,#777b79,#4c514f);border-color:#555b58;box-shadow:0 3px 0 #343a37,inset 0 1px 2px #ffffff20;filter:saturate(.35);opacity:1;cursor:not-allowed}
+.domino-hand .domino-tile.unplayable .domino-pip,.domino-hand .domino-tile:disabled .domino-pip{background:#242927;box-shadow:none}
+.domino-hand .domino-tile.unplayable>i,.domino-hand .domino-tile:disabled>i{background:#363c39;box-shadow:1px 0 #ffffff20}
+.domino-pip-counts-label{margin:12px 0 6px;text-align:center;color:var(--muted);font-size:10px;font-weight:800}
+.domino-pip-counts{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding:8px;border:1px solid #ffffff12;border-radius:13px;background:#ffffff08}
+.pip-count{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;padding:5px 1px;border-radius:9px;background:#ffffff06}
+.pip-count-face{width:27px;height:27px;flex:none;padding:2px}
+.pip-count-face .domino-pip{width:4px;height:4px}
+.pip-count b{font-size:14px;line-height:1.1;color:#f7f8ff;font-variant-numeric:tabular-nums}
+.pip-count small{font-size:8px;color:var(--muted)}
+.domino-actions .action-ready{border-color:#ffe08a;background:linear-gradient(135deg,#f4d477,#d69d36);color:#30230b;box-shadow:0 4px 0 #986b22,0 7px 16px #e0ad3c44;animation:domino-pulse 1.2s ease-in-out infinite}
+.domino-actions button:disabled{opacity:.42}
+@keyframes domino-pulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
+@media(max-width:420px){.domino-chain{min-height:135px;padding:10px 7px;gap:6px 4px;border-width:5px}.domino-chain .domino-tile.domino-horizontal{width:53px;height:32px}.domino-chain .domino-tile.domino-vertical{width:33px;height:54px}.domino-pip-counts{gap:3px;padding:6px 3px}.pip-count-face{width:24px;height:24px}}
