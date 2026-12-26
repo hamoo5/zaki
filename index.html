@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#10152b">
-  <meta name="description" content="ذكي — اختبر ذاكرتك وسرعتك ومنطقك في تحديات قصيرة وممتعة.">
-  <title>ذكي | تحدّي عقلك</title>
+  <meta name="description" content="ذكي — مجمع ألعاب ذهنية وترفيهية متنوعة. العب، اجمع النقاط، وطوّر مستواك.">
+  <title>ذكي | مجمع الألعاب</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -21,26 +21,26 @@
 
     <section id="homeScreen" class="screen active">
       <div class="hero">
-        <div class="eyebrow"><span class="pulse"></span> ملعب العقول مفتوح</div>
-        <h1>عقلك أسرع<br>مما تتخيل<span class="accent">!</span></h1>
-        <p>ست ألعاب قصيرة تختبر تركيزك وذاكرتك وسرعة بديهتك. كل جولة تقرّبك من مستوى جديد.</p>
-        <div class="hero-actions"><button id="playButton" class="primary-btn">ابدأ اللعب <span>←</span></button><button id="challengeButton" class="challenge-btn">⚔️ تحداني</button></div><div class="play-note"><span>⚡</span> جولة من 5 تحديات</div>
+        <div class="eyebrow"><span class="pulse"></span> عالم الألعاب مفتوح</div>
+        <h1>اختار لعبتك<br>وشغّل عقلك<span class="accent">!</span></h1>
+        <p>مجموعة ألعاب ذهنية وترفيهية متنوعة. العب اللعبة اللي تحبها أو ادخل جولة عشوائية، واجمع الخبرة وافتح مستويات جديدة.</p>
+        <div class="hero-actions"><button id="playButton" class="primary-btn">ابدأ جولة متنوعة <span>←</span></button></div><div class="play-note"><span>🎮</span> اختار لعبة من المجموعة أو العب جولة عشوائية</div>
       </div>
       <div class="stats-row">
         <div class="stat-card"><span class="stat-icon">🏆</span><div><b id="bestScore">0</b><small>أفضل نتيجة</small></div></div>
         <div class="stat-card"><span class="stat-icon">🎮</span><div><b id="gamesPlayed">0</b><small>جولة مكتملة</small></div></div>
         <div class="stat-card"><span class="stat-icon">✨</span><div><b id="totalXp">0</b><small>نقاط الخبرة</small></div></div>
       </div>
-      <div class="section-heading"><div><span class="section-kicker">اختبر مهاراتك</span><h2>ملعب التحديات</h2></div><span class="live-tag">6 ألعاب</span></div>
+      <div class="section-heading"><div><span class="section-kicker">مكتبة الألعاب</span><h2>اختار اللعبة اللي تحبها</h2></div><span class="live-tag">6 ألعاب حاليًا</span></div>
       <div class="game-grid">
-        <article class="game-tile tile-purple"><span class="tile-emoji">🎨</span><b>ذاكرة الألوان</b><small>تذكّر الترتيب</small></article>
-        <article class="game-tile tile-blue"><span class="tile-emoji">👀</span><b>اكتشف المختلف</b><small>عينك تسبق الكل</small></article>
-        <article class="game-tile tile-orange"><span class="tile-emoji">⚡</span><b>سرعة الاستجابة</b><small>اضغط في اللحظة</small></article>
-        <article class="game-tile tile-green"><span class="tile-emoji">🔢</span><b>ترتيب الأرقام</b><small>رتّبها بسرعة</small></article>
-        <article class="game-tile tile-pink"><span class="tile-emoji">🧩</span><b>أكمل النمط</b><small>اكتشف القاعدة</small></article>
-        <article class="game-tile tile-yellow"><span class="tile-emoji">➗</span><b>الحساب السريع</b><small>شغّل دماغك</small></article>
+        <button type="button" class="game-tile tile-purple" data-game="memory" aria-label="العب ذاكرة الألوان"><span class="tile-emoji">🎨</span><b>ذاكرة الألوان</b><small>تذكّر الترتيب</small></button>
+        <button type="button" class="game-tile tile-blue" data-game="odd" aria-label="العب اكتشف المختلف"><span class="tile-emoji">👀</span><b>اكتشف المختلف</b><small>عينك تسبق الكل</small></button>
+        <button type="button" class="game-tile tile-orange" data-game="reaction" aria-label="العب سرعة الاستجابة"><span class="tile-emoji">⚡</span><b>سرعة الاستجابة</b><small>اضغط في اللحظة</small></button>
+        <button type="button" class="game-tile tile-green" data-game="order" aria-label="العب ترتيب الأرقام"><span class="tile-emoji">🔢</span><b>ترتيب الأرقام</b><small>رتّبها بسرعة</small></button>
+        <button type="button" class="game-tile tile-pink" data-game="pattern" aria-label="العب أكمل النمط"><span class="tile-emoji">🧩</span><b>أكمل النمط</b><small>اكتشف القاعدة</small></button>
+        <button type="button" class="game-tile tile-yellow" data-game="math" aria-label="العب الحساب السريع"><span class="tile-emoji">➗</span><b>الحساب السريع</b><small>شغّل دماغك</small></button>
       </div>
-      <footer>ذكي — العب بعقلك، وخلّي التحدي يتكلم.</footer>
+      <footer>ذكي — مكتبة ألعابك، والمرح على مزاجك.</footer>
     </section>
 
     <section id="gameScreen" class="screen game-screen">
@@ -62,7 +62,7 @@
       <p>كل تحدي لعبته بيقوّي عقلك. جاهز تحاول تكسر رقمك؟</p>
       <div class="result-score"><small>نتيجتك</small><strong id="finalScore">0</strong><span>نقطة</span></div>
       <div class="result-stats"><div><b id="correctCount">0/5</b><small>إجابات صحيحة</small></div><div><b id="earnedXp">+0</b><small>خبرة مكتسبة</small></div><div><b id="newBest">—</b><small>أفضل نتيجة</small></div></div>
-      <div id="comparisonPanel" class="comparison-panel" hidden></div><button id="challengeInviteResultButton" class="challenge-btn result-challenge-btn" hidden>شارك رابط التحدي</button><button id="challengeResultButton" class="challenge-btn result-challenge-btn" hidden>شارك نتيجتي للمقارنة</button><button id="sharedResultButton" class="challenge-btn result-challenge-btn" hidden>العب نفس التحدي</button><button id="againButton" class="primary-btn full-btn">العب جولة جديدة <span>←</span></button>
+      <button id="againButton" class="primary-btn full-btn">العب جولة متنوعة <span>←</span></button>
       <button id="homeButton" class="secondary-btn">العودة للرئيسية</button>
     </section>
   </main>
