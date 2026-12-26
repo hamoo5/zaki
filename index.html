@@ -24,7 +24,7 @@
         <div class="eyebrow"><span class="pulse"></span> ملعب العقول مفتوح</div>
         <h1>عقلك أسرع<br>مما تتخيل<span class="accent">!</span></h1>
         <p>ست ألعاب قصيرة تختبر تركيزك وذاكرتك وسرعة بديهتك. كل جولة تقرّبك من مستوى جديد.</p>
-        <div class="hero-actions"><button id="playButton" class="primary-btn">ابدأ اللعب <span>←</span></button><div class="play-note"><span>⚡</span> جولة من 5 تحديات</div></div>
+        <div class="hero-actions"><button id="playButton" class="primary-btn">ابدأ اللعب <span>←</span></button><button id="challengeButton" class="challenge-btn">⚔️ تحداني</button></div><div class="play-note"><span>⚡</span> جولة من 5 تحديات</div>
       </div>
       <div class="stats-row">
         <div class="stat-card"><span class="stat-icon">🏆</span><div><b id="bestScore">0</b><small>أفضل نتيجة</small></div></div>
@@ -62,7 +62,7 @@
       <p>كل تحدي لعبته بيقوّي عقلك. جاهز تحاول تكسر رقمك؟</p>
       <div class="result-score"><small>نتيجتك</small><strong id="finalScore">0</strong><span>نقطة</span></div>
       <div class="result-stats"><div><b id="correctCount">0/5</b><small>إجابات صحيحة</small></div><div><b id="earnedXp">+0</b><small>خبرة مكتسبة</small></div><div><b id="newBest">—</b><small>أفضل نتيجة</small></div></div>
-      <button id="againButton" class="primary-btn full-btn">العب جولة جديدة <span>←</span></button>
+      <div id="comparisonPanel" class="comparison-panel" hidden></div><button id="challengeResultButton" class="challenge-btn result-challenge-btn" hidden>شارك نتيجتي للمقارنة</button><button id="sharedResultButton" class="challenge-btn result-challenge-btn" hidden>العب نفس التحدي</button><button id="againButton" class="primary-btn full-btn">العب جولة جديدة <span>←</span></button>
       <button id="homeButton" class="secondary-btn">العودة للرئيسية</button>
     </section>
   </main>
