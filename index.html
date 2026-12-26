@@ -75,6 +75,8 @@
       </div>
       <div id="dominoPanel" class="ai-panel" hidden>
         <div class="ai-status" id="dominoStatus">دورك — اختر قطعة</div>
+        <div class="domino-match-score"><div><small>أنت</small><b id="dominoMatchHuman">0</b></div><span>الهدف 100</span><div><small>الكمبيوتر</small><b id="dominoMatchAI">0</b></div></div>
+        <div id="dominoPlayArea">
         <div class="domino-score"><span>قطع الكمبيوتر: <b id="aiDominoCount">7</b></span><span>السحب: <b id="dominoBoneyardCount">14</b></span></div>
         <div id="dominoChain" class="domino-chain"><span class="chain-empty">ابدأ أول قطعة هنا</span></div>
         <div id="dominoEnds" class="domino-ends" hidden><button data-domino-end="left">الطرف الأيسر</button><button data-domino-end="right">الطرف الأيمن</button></div>
@@ -84,6 +86,10 @@
         <div id="dominoPipCounts" class="domino-pip-counts" aria-label="عدد القطع التي ظهر عليها كل رقم"></div>
         <div class="domino-actions"><button id="dominoDrawButton" class="secondary-mini">اسحب قطعة</button><button id="dominoPassButton" class="secondary-mini">مرّر الدور</button></div>
         <div class="ai-help" id="dominoHelp">ابدأ بوضع أي قطعة على الطاولة.</div>
+        <div class="domino-reveal-wrap"><b>قطع الكمبيوتر المتبقية</b><div id="dominoAiReveal" class="domino-ai-reveal" hidden></div></div>
+        <div id="dominoRoundResult" class="domino-result-card" hidden><b id="dominoRoundWinner"></b><p id="dominoRoundDetail"></p><button id="dominoNextRound" class="primary-btn full-btn">الجولة التالية</button></div>
+        </div>
+        <div id="dominoMatchResult" class="domino-result-card domino-match-result" hidden><div class="domino-trophy">🏆</div><h2 id="dominoMatchTitle">انتصار!</h2><p id="dominoMatchDetail"></p><div class="domino-final-score"><div><small>أنت</small><b id="dominoFinalHuman">0</b></div><div><small>الكمبيوتر</small><b id="dominoFinalAI">0</b></div></div><strong id="dominoEarnedXp">+0 XP</strong><div class="domino-result-actions"><button id="dominoPlayAgain" class="primary-btn">العب تاني</button><button id="dominoHomeButton" class="secondary-mini">الرجوع للرئيسية</button></div></div>
       </div>
     </section>
     <section id="resultScreen" class="screen result-screen">
