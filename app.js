@@ -14,9 +14,10 @@ let challengeSeed = null;
 let randomState = 1;
 function random(){if(challengeSeed===null)return Math.random();randomState=(randomState+0x6D2B79F5)|0;let t=randomState;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}
 function clearChallengeHash(){history.replaceState(null,"",location.pathname+location.search)}
+function showToast(message){const el=$("toast");el.textContent=message;el.classList.add("visible");clearTimeout(el.hideTimer);el.hideTimer=setTimeout(()=>el.classList.remove("visible"),2600)}
 function challengeUrl(seed){return location.href.split("#")[0]+"#zaki-challenge="+seed}
 function resultUrl(seed,score,correct){return location.href.split("#")[0]+"#zaki-result="+seed+"."+score+"."+correct}
-async function shareText(title,text){if(navigator.share){try{await navigator.share({title,text});return}catch(e){if(e&&e.name==="AbortError")return}}try{await navigator.clipboard.writeText(text);setFeedback("تم نسخ الرابط — ابعته لصاحبك!",true)}catch{const field=document.createElement("textarea");field.value=text;document.body.appendChild(field);field.select();try{document.execCommand("copy");setFeedback("تم نسخ الرابط — ابعته لصاحبك!",true)}catch{setFeedback("انسخ الرابط من شريط العنوان وابعته لصاحبك.")}field.remove()}}
+async function shareText(title,text){if(navigator.share){try{await navigator.share({title,text});return}catch(e){if(e&&e.name==="AbortError")return}}try{await navigator.clipboard.writeText(text);showToast("تم نسخ الرابط — ابعته لصاحبك!")}catch{const field=document.createElement("textarea");field.value=text;document.body.appendChild(field);field.select();try{document.execCommand("copy");setFeedback("تم نسخ الرابط — ابعته لصاحبك!",true)}catch{showToast("تعذر النسخ تلقائيًا؛ انسخ الرابط من شريط العنوان.")}field.remove()}}
 function createChallenge(){const seed=(window.crypto&&crypto.getRandomValues?crypto.getRandomValues(new Uint32Array(1))[0]:(Date.now()^Math.floor(Math.random()*0xffffffff)))>>>0;challengeSeed=seed;shareText("تحداني في ذكي","أنا بتحداك في 5 ألعاب ذهنية على ذكي! افتح الرابط والعب نفس التحديات: "+challengeUrl(seed));startSession()}
 function beginChallenge(seed){challengeSeed=Number(seed)>>>0;startSession()}
 function showImportedResult(seed,score,correct){const own=readChallengeResult(seed);$("comparisonPanel").hidden=false;$("comparisonPanel").innerHTML=own?'<b>نتيجة صاحب الجهاز: '+own.score+' نقطة</b><span>نتيجة صديقك: '+score+' نقطة</span><strong>'+(own.score>score?'أنت كسبت التحدي! 🏆':own.score<score?'صديقك كسب الجولة! 🔥':'تعادلتم! 🤝')+'</strong>':'<b>نتيجة صديقك: '+score+' نقطة</b><span>الإجابات الصحيحة: '+correct+'/5</span><small>العب نفس رابط التحدي على هذا الجهاز أولًا علشان نقارن النتيجتين.</small>';$("sharedResultButton").hidden=false;$("sharedResultButton").onclick=()=>{challengeSeed=seed;startSession()};showScreen("resultScreen")}
@@ -26,7 +27,7 @@ let stats = loadStats();
 function saveStats(){localStorage.setItem("zakiStats",JSON.stringify(stats));renderStats()}
 function renderStats(){ $("xpLabel").textContent=stats.xp+" نقطة خبرة";$("totalXp").textContent=stats.xp;$("bestScore").textContent=stats.best;$("gamesPlayed").textContent=stats.games;$("levelLabel").textContent="المستوى "+(Math.floor(stats.xp/250)+1)}
 function showScreen(id){screens.forEach(s=>$(s).classList.toggle("active",s===id))}
-function shuffle(a){return [...a].sort(()=>random()-.5)}
+function shuffle(a){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
 function schedule(fn,ms){const id=setTimeout(()=>{state.delays=state.delays.filter(x=>x!==id);fn()},ms);state.delays.push(id);return id}
 function clearClocks(){clearInterval(state.timer);clearTimeout(state.timeout);state.delays.forEach(clearTimeout);state.delays=[];state.timer=null;state.timeout=null}
 function startSession(){clearClocks();if(challengeSeed!==null)randomState=challengeSeed|0;state={...state,round:0,score:0,correct:0,queue:shuffle(gameTypes).slice(0,5),locked:false,sessionDone:false};$("roundTrack").innerHTML=Array.from({length:5},()=>"<i></i>").join("");showScreen("gameScreen");nextGame()}
