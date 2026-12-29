@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const home=$("homeScreen"),screen=$("aiGameScreen");
 let active="",chess=null,chessSelected=null,chessBusy=false,chessOver=false,domino=null,dominoGlowTimer=null;
 function showAI(type){active=type;document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));screen.classList.add("active");$("chessPanel").hidden=type!=="chess";$("dominoPanel").hidden=type!=="domino";$("backgammonPanel").hidden=type!=="backgammon";$("aiGameTitle").textContent=type==="chess"?"الشطرنج":type==="domino"?"الدومينو":"الطاولة";newGame();}
-function goHome(){screen.classList.remove("active");home.classList.add("active");}
+function goHome(){screen.classList.remove("active");home.classList.add("active");if(new URLSearchParams(location.search).get("challenge")==="board"){const u=new URL(location.href);u.search="";history.replaceState({},"",u.toString());window.zakiBoardChallenge=null;}}
 function newGame(){if(active==="chess")newChess();if(active==="domino")newDomino();if(active==="backgammon"){ $("bgResult").hidden=true;window.startBackgammon();}}
 function newChess(){if(typeof window.Chess!=="function"){$("chessStatus").textContent="تعذر تحميل قواعد الشطرنج. تحقق من الاتصال ثم أعد فتح اللعبة.";return;}chess=new Chess();chessSelected=null;chessBusy=false;chessOver=false;$("chessChallengeButton").hidden=true;renderChess();$("chessHelp").textContent="أنت الأبيض. اضغط على قطعة ثم اختر المربع المضيء.";}
 const chessGlyph={w:{k:"♔",q:"♕",r:"♖",b:"♗",n:"♘",p:"♙"},b:{k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟︎"}};
