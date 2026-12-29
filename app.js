@@ -1,4 +1,4 @@
-function getZakiAlias(){let alias=localStorage.getItem("zakiPlayerAlias");if(!/^لاعب ذكي #\d{3}$/.test(alias||"")){const a=new Uint32Array(1);if(window.crypto?.getRandomValues)window.crypto.getRandomValues(a);else a[0]=Math.floor(Math.random()*0xffffffff);alias="لاعب ذكي #"+(100+(a[0]%900));localStorage.setItem("zakiPlayerAlias",alias);}return alias;}
+function getZakiAlias(){let alias=localStorage.getItem("zakiPlayerAlias");if(!/^لاعب ذكي #\d{5}$/.test(alias||"")){const a=new Uint32Array(1);if(window.crypto?.getRandomValues)window.crypto.getRandomValues(a);else a[0]=Math.floor(Math.random()*0xffffffff);alias="لاعب ذكي #"+(10000+(a[0]%90000));localStorage.setItem("zakiPlayerAlias",alias);}return alias;}
 const SUPABASE_URL="https://umudtdeacukzarqzzzvu.supabase.co";
 const SUPABASE_KEY="sb_publishable_2UAiv3wkFwVI6BN2qf2MiA_qHpk_1lE";
 const sb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
