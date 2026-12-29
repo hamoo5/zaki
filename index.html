@@ -40,7 +40,7 @@
       <div class="board-grid">
         <button type="button" class="board-tile board-chess ai-board-tile" data-ai-game="chess"><span class="board-emoji">♟️</span><div><b>الشطرنج</b><small>العب ضد الكمبيوتر</small></div><span class="ready-tag">العب الآن</span></button>
         <button type="button" class="board-tile board-domino ai-board-tile" data-ai-game="domino"><span class="board-emoji">🁣</span><div><b>الدومينو</b><small>العب ضد الكمبيوتر</small></div><span class="ready-tag">العب الآن</span></button>
-        <article class="board-tile board-pool"><span class="board-emoji">🎱</span><div><b>البلياردو</b><small>تصويب ومنافسة مباشرة</small></div><span class="coming-soon">لاحقًا</span></article>
+        <button type="button" class="board-tile board-pool ai-board-tile" data-ai-game="pool"><span class="board-emoji">🎱</span><div><b>البلياردو</b><small>العب ضد الكمبيوتر</small></div><span class="ready-tag">العب الآن</span></button>
         <button type="button" class="board-tile board-backgammon ai-board-tile" data-ai-game="backgammon"><span class="board-emoji">🎲</span><div><b>الطاولة</b><small>العب ضد الكمبيوتر</small></div><span class="ready-tag">العب الآن</span></button>
       </div>
       <div class="challenge-note"><span>⚔️</span><div><b>تحداني</b><small>شارك نتيجتك وتحدّى أصحابك في الألعاب الفردية وألعاب الطاولة.</small></div></div>
@@ -72,6 +72,13 @@
         <div class="ai-status" id="chessStatus">دورك — أنت الأبيض</div>
         <div id="chessBoard" class="chess-board" aria-label="رقعة الشطرنج"></div>
         <div class="ai-help" id="chessHelp">اضغط على قطعة من قطعك ثم اختر المربع المضيء.</div><button id="chessChallengeButton" class="challenge-share-btn full-btn" hidden>⚔️ اتحدّى صاحبك يكسر رقمك</button>
+      </div>
+      <div id="poolPanel" class="ai-panel pool-panel" hidden>
+        <div class="ai-status" id="poolStatus">دورك — اسحب من الكرة البيضاء للخلف ثم ارفع إصبعك للتصويب.</div>
+        <div class="pool-scoreline"><span>أنت: <b id="poolHumanGroup">لم تحدد</b></span><span>الكمبيوتر: <b id="poolAiGroup">لم يحدد</b></span></div>
+        <div class="pool-table-wrap"><canvas id="poolCanvas" width="720" height="360" aria-label="طاولة بلياردو تفاعلية"></canvas></div>
+        <p class="ai-help">اسحب من الكرة البيضاء للخلف لتحديد الاتجاه والقوة، ثم ارفع إصبعك. أول كرة تدخل تحدد مجموعتك: سادة أو مخططة.</p>
+        <div id="poolResult" class="domino-result-card" hidden><b id="poolResultTitle">انتصار!</b><p id="poolResultText"></p><button id="poolChallengeButton" class="challenge-share-btn full-btn">⚔️ اتحدّى صاحبك</button><button id="poolPlayAgain" class="primary-btn full-btn">العب تاني</button></div>
       </div>
       <div id="backgammonPanel" class="ai-panel" hidden>
         <div class="ai-status" id="bgStatus">دورك — اضغط رمي النرد.</div>
@@ -109,7 +116,7 @@
       <button id="homeButton" class="secondary-btn">العودة للرئيسية</button>
     </section>
   </main>
-  <button id="chatLauncher" class="chat-launcher" aria-label="فتح شات اللاعبين">💬<span>شات اللاعبين</span></button>
+  <button id="chatLauncher" class="chat-launcher" aria-label="فتح كافيه اللاعبين" title="كافيه اللاعبين">💬</button>
   <aside id="chatDrawer" class="chat-drawer" aria-label="شات اللاعبين" aria-hidden="true">
     <header class="chat-header"><div><b>💬 شات اللاعبين</b><small><i id="chatOnlineDot"></i><span id="chatOnlineCount">اتصل لبدء الدردشة</span></small></div><button id="chatClose" class="icon-btn" aria-label="إغلاق الشات">×</button></header>
     <div id="chatMessages" class="chat-messages"><p class="chat-empty">أهلاً بيك في كافيه اللاعبين 👋<br>ابدأ الكلام مع الموجودين دلوقتي.</p></div>
@@ -122,6 +129,7 @@
   <script src="app.js"></script>
   <script src="ai-games.js"></script>
   <script src="backgammon.js"></script>
+  <script src="pool.js"></script>
   <script src="community.js"></script>
 </body>
 </html>
