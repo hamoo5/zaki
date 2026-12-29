@@ -17,8 +17,10 @@ function addMessage(payload,self=false){if(!payload||typeof payload.text!=="stri
 async function connect(){
  if(connected)return true;if(connecting)return connecting;
  if(typeof sb==="undefined"||!sb){$("chatOnlineCount").textContent="الاتصال غير متاح";return false;}
+ if(typeof ensureCloud==="function"&&!await ensureCloud())return false;
+ if(channel){await sb.removeChannel(channel);channel=null;}
  presenceKey=typeof playerId!=="undefined"&&playerId?playerId:("guest-"+Math.random().toString(36).slice(2));
- channel=sb.channel("zaki-cafe-public",{config:{broadcast:{self:false},presence:{key:String(presenceKey)}}});
+ channel=sb.channel("zaki-cafe-private",{config:{private:true,broadcast:{self:false},presence:{key:String(presenceKey)}}});
  channel.on("broadcast",{event:"chat-message"},({payload})=>addMessage(payload,false));
  channel.on("presence",{event:"sync"},()=>setOnline(Object.keys(channel.presenceState()).length));
  connecting=new Promise(resolve=>{const timeout=setTimeout(()=>resolve(false),9000);channel.subscribe(async status=>{if(status==="SUBSCRIBED"){connected=true;await channel.track({name:escName(),level:Number(currentLevel()),online_at:new Date().toISOString()});setOnline(Object.keys(channel.presenceState()).length);clearTimeout(timeout);resolve(true);}else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){connected=false;setOnline(0);clearTimeout(timeout);resolve(false);}});});
