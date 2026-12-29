@@ -71,14 +71,14 @@
       <div id="chessPanel" class="ai-panel">
         <div class="ai-status" id="chessStatus">دورك — أنت الأبيض</div>
         <div id="chessBoard" class="chess-board" aria-label="رقعة الشطرنج"></div>
-        <div class="ai-help" id="chessHelp">اضغط على قطعة من قطعك ثم اختر المربع المضيء.</div>
+        <div class="ai-help" id="chessHelp">اضغط على قطعة من قطعك ثم اختر المربع المضيء.</div><button id="chessChallengeButton" class="challenge-share-btn full-btn" hidden>⚔️ اتحدّى صاحبك يكسر رقمك</button>
       </div>
       <div id="backgammonPanel" class="ai-panel" hidden>
         <div class="ai-status" id="bgStatus">دورك — اضغط رمي النرد.</div>
         <div class="bg-scoreline"><span>قطعك خارج اللوحة: <b id="bgHumanOff">0</b></span><span>الكمبيوتر: <b id="bgAiOff">0</b></span></div>
         <div class="bg-board-wrap"><div class="bg-bar"><span>الوسط</span><small>أنت خارج: <b id="bgBarHuman">0</b> · الكمبيوتر: <b id="bgBarAI">0</b></small></div><div id="bgBoard" class="bg-board"></div></div>
         <div class="bg-dice-row"><span>النرد: <b id="bgDice">—</b></span><button id="bgRoll" class="primary-btn">🎲 ارْمِ النرد</button></div>
-        <div id="bgResult" class="domino-result-card" hidden><b id="bgResultTitle">انتصار!</b><p id="bgResultText"></p><button id="bgPlayAgain" class="primary-btn full-btn">العب تاني</button></div>
+        <div id="bgResult" class="domino-result-card" hidden><b id="bgResultTitle">انتصار!</b><p id="bgResultText"></p><button id="bgChallengeButton" class="challenge-share-btn full-btn">⚔️ اتحدّى صاحبك</button><button id="bgPlayAgain" class="primary-btn full-btn">العب تاني</button></div>
         <p class="ai-help">اضغط على إحدى قطعك ثم على النقطة المضيئة للتحرك. اضرب قطعة منفردة للخصم وأخرج قطعك قبل الكمبيوتر.</p>
       </div>
       <div id="dominoPanel" class="ai-panel" hidden>
@@ -97,7 +97,7 @@
         </div>
         <div class="domino-reveal-wrap"><b>قطع الكمبيوتر المتبقية</b><div id="dominoAiReveal" class="domino-ai-reveal" hidden></div></div>
         <div id="dominoRoundResult" class="domino-result-card" hidden><b id="dominoRoundWinner"></b><p id="dominoRoundDetail"></p><button id="dominoNextRound" class="primary-btn full-btn">الجولة التالية</button></div>
-        <div id="dominoMatchResult" class="domino-result-card domino-match-result" hidden><div class="domino-trophy">🏆</div><h2 id="dominoMatchTitle">انتصار!</h2><p id="dominoMatchDetail"></p><div class="domino-final-score"><div><small>أنت</small><b id="dominoFinalHuman">0</b></div><div><small>الكمبيوتر</small><b id="dominoFinalAI">0</b></div></div><strong id="dominoEarnedXp">+0 XP</strong><div class="domino-result-actions"><button id="dominoPlayAgain" class="primary-btn">العب تاني</button><button id="dominoHomeButton" class="secondary-mini">الرجوع للرئيسية</button></div></div>
+        <div id="dominoMatchResult" class="domino-result-card domino-match-result" hidden><div class="domino-trophy">🏆</div><h2 id="dominoMatchTitle">انتصار!</h2><p id="dominoMatchDetail"></p><div class="domino-final-score"><div><small>أنت</small><b id="dominoFinalHuman">0</b></div><div><small>الكمبيوتر</small><b id="dominoFinalAI">0</b></div></div><strong id="dominoEarnedXp">+0 XP</strong><div class="domino-result-actions"><button id="dominoChallengeButton" class="challenge-share-btn full-btn">⚔️ اتحدّى صاحبك</button><button id="dominoPlayAgain" class="primary-btn">العب تاني</button><button id="dominoHomeButton" class="secondary-mini">الرجوع للرئيسية</button></div></div>
       </div>
     </section>
     <section id="resultScreen" class="screen result-screen">
