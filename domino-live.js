@@ -81,7 +81,7 @@ function receive(p){
  if(p.kind!=="domino-state"||!p.state||!state)return;
  const own=state.hand;state={...state,...p.state,hand:own,player_slot:slot(),hand_count:p.state.opponent_hand_count};
  if(state.status==="round_over"||state.status==="finished"){$("dominoRoundResult").hidden=false}
- paint();timeoutKey="";
+ paint();timeoutKey="";if(p.state.event==="next_round"||p.state.event==="rematch")start();
 }
 const oldHandler=window.onZakiLiveAction;
 window.onZakiLiveAction=function(p){if(p?.kind==="domino-state"||p?.kind==="domino-reaction"){if(activeGame())receive(p);return}if(typeof oldHandler==="function")oldHandler(p)};
