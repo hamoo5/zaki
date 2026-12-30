@@ -4,7 +4,7 @@ function renderSnake(container,tiles,makeTile,anchorId){
  container.innerHTML="";
  if(!tiles||!tiles.length){const empty=document.createElement("span");empty.className="chain-empty";empty.textContent="ابدأ أول قطعة هنا";container.appendChild(empty);return;}
  const width=Math.max(280,container.clientWidth||340),tileWidth=50,gap=2;
- const sideCapacity=Math.max(1,Math.floor((width/2-10)/(tileWidth+gap)));
+ const sideCapacity=Math.max(1,Math.floor((width-34-(tileWidth+gap))/(2*(tileWidth+gap))));
  let anchorIndex=tiles.findIndex(t=>String(t.id)===String(anchorId));
  if(anchorIndex<0){const doubles=tiles.map((t,i)=>({t,i})).filter(x=>x.t.a===x.t.b).sort((x,y)=>y.t.a-x.t.a);anchorIndex=doubles.length?doubles[0].i:Math.floor((tiles.length-1)/2);}
  const balanced=Math.min(anchorIndex,tiles.length-anchorIndex-1,sideCapacity);
@@ -35,7 +35,6 @@ function renderSnake(container,tiles,makeTile,anchorId){
  overflow.append(leftBranch,rightBranch);if(leftProgress.length||rightProgress.length)layout.appendChild(overflow);
  container.appendChild(layout);
  const all=container.querySelectorAll(".domino-snake-piece");
- all.forEach(n=>{const id=n.getAttribute("aria-label");});
  const leftNode=[...all].find(n=>n.dataset.tileId===String(tiles[0].id));
  const rightNode=[...all].find(n=>n.dataset.tileId===String(tiles[tiles.length-1].id));
  if(leftNode)leftNode.dataset.chainEnd="left";
