@@ -1,6 +1,6 @@
 (()=>{"use strict";
 const $=id=>document.getElementById(id);
-let state=null,timer=null,timeoutKey="",busy=false,selected=null,ends=null,reactionAt=0;
+let state=null,timer=null,timeoutKey="",busy=false,selected=null,ends=null,reactionAt=0,dominoMuted=localStorage.getItem("zakiDominoMuted")==="1",dominoAudio=null;
 const reactions=["نقلة معلم 👏","العب بسرعة ⏱️","يا سلام 🔥","حظ أوفر 😂"];
 const live=()=>window.ZakiLiveRoom?.isActive()&&window.ZakiLiveRoom.info?.game==="domino";
 const slot=()=>Number(window.ZakiLiveRoom?.info?.player_slot)||1;
@@ -8,10 +8,13 @@ function pipFace(n){const s=document.createElement("span");s.className="domino-h
 function tileEl(t,vertical=false){const b=document.createElement("button");b.type="button";b.className="domino-tile domino-"+(vertical?"vertical":"horizontal");b.append(pipFace(t.a),document.createElement("i"),pipFace(t.b));return b}
 function endsFor(t){if(!state.chain.length)return {left:true,right:true};const l=state.chain[0].a,r=state.chain[state.chain.length-1].b;return {left:t.a===l||t.b===l,right:t.a===r||t.b===r}}
 function ownTurn(){return state&&state.current_player===playerId&&state.status==="playing"}
+function clickSound(){if(dominoMuted)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;dominoAudio=dominoAudio||new C();if(dominoAudio.state==="suspended")dominoAudio.resume();const t=dominoAudio.currentTime,o=dominoAudio.createOscillator(),g=dominoAudio.createGain();o.type="triangle";o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(92,t+.075);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.11);o.connect(g);g.connect(dominoAudio.destination);o.start(t);o.stop(t+.12);}catch(e){}}
 function ensureExtras(){
  const panel=$("dominoPanel");if(!panel)return;
  let clock=$("liveDominoClock");if(!clock){clock=document.createElement("div");clock.id="liveDominoClock";clock.className="live-domino-clock";clock.innerHTML='<div class="live-domino-clock-top"><b>وقت النقلة</b><strong id="liveDominoSeconds">20</strong></div><div class="live-domino-track"><i id="liveDominoTrack"></i></div>'; $("dominoStatus").after(clock);}
  let reactionsBox=$("liveDominoReactions");if(!reactionsBox){reactionsBox=document.createElement("div");reactionsBox.id="liveDominoReactions";reactionsBox.className="live-domino-reactions";const label=document.createElement("small");label.textContent="تفاعلات سريعة";reactionsBox.appendChild(label);const row=document.createElement("div");row.className="live-domino-reaction-row";reactions.forEach((r,i)=>{const b=document.createElement("button");b.type="button";b.textContent=r;b.addEventListener("click",()=>sendReaction(i));row.appendChild(b)});reactionsBox.appendChild(row);$("dominoStatus").after(reactionsBox);}
+ let opponent=$("dominoOpponentCard");if(!opponent){opponent=document.createElement("div");opponent.id="dominoOpponentCard";opponent.className="domino-opponent-card";opponent.innerHTML='<span class="domino-opponent-avatar">♟️</span><div class="domino-opponent-meta"><b id="dominoOpponentName">المنافس</b><small>خصمك على الطاولة</small></div><span class="domino-opponent-count"><b id="dominoOpponentCount">7</b><small>قطعة</small></span><span id="dominoReactionBubble" class="domino-reaction-bubble" hidden></span>';$("dominoStatus").before(opponent);}
+ let mute=$("dominoMuteButton");if(!mute){mute=document.createElement("button");mute.id="dominoMuteButton";mute.type="button";mute.className="domino-mute-button";mute.addEventListener("click",()=>{dominoMuted=!dominoMuted;localStorage.setItem("zakiDominoMuted",dominoMuted?"1":"0");mute.textContent=dominoMuted?"🔇 مكتوم":"🔊 الصوت يعمل";});opponent.appendChild(mute);}mute.textContent=dominoMuted?"🔇 مكتوم":"🔊 الصوت يعمل";
  let style=$("liveDominoStyle");if(!style){style=document.createElement("style");style.id="liveDominoStyle";style.textContent=`
 .live-domino-clock{margin:10px 0 14px;padding:11px 14px;border:1px solid #b9964d66;border-radius:15px;background:linear-gradient(135deg,#102d26,#173d32);color:#f7e7bd}
 .live-domino-clock-top{display:flex;align-items:center;justify-content:space-between}.live-domino-clock strong{font-size:30px;line-height:1;color:#f8d477;font-variant-numeric:tabular-nums}.live-domino-track{height:8px;background:#ffffff22;border-radius:99px;overflow:hidden;margin-top:9px}.live-domino-track i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#30c879 0%,#e4d34c 70%,#ed5145 100%);transition:width .2s linear}
@@ -24,11 +27,11 @@ function ensureExtras(){
 function paint(){
  if(!state)return;ensureExtras();
  $("dominoStatus").textContent=state.status==="finished"?"انتهت المباراة":ownTurn()?"دورك — اختار قطعة أو اسحب عند عدم وجود نقلة.":"دور المنافس…";
- $("dominoMatchHuman").textContent=state.scores?.[String(slot())]??0;
+ $("dominoOpponentCount").textContent=state.hand_count??0;$("dominoMatchHuman").textContent=state.scores?.[String(slot())]??0;
  $("dominoMatchAI").textContent=state.scores?.[String(slot()===1?2:1)]??0;const opponentLabel=document.querySelector(".domino-match-score div:last-child small");if(opponentLabel)opponentLabel.textContent="المنافس";
  $("aiDominoCount").textContent=state.hand_count??0;$("dominoBoneyardCount").textContent=state.pile_count??0;
  const chain=$("dominoChain");chain.innerHTML="";if(!state.chain?.length){const s=document.createElement("span");s.className="chain-empty";s.textContent="ابدأ أول قطعة هنا";chain.appendChild(s)}else state.chain.forEach(t=>chain.appendChild(tileEl(t,t.a===t.b)));
- const hand=$("dominoHand");hand.innerHTML="";(state.hand||[]).forEach(t=>{const playable=Object.values(endsFor(t)).some(Boolean);const b=tileEl(t,true);b.disabled=!ownTurn()||!playable;b.classList.toggle("unplayable",!playable);b.addEventListener("click",()=>chooseTile(t));hand.appendChild(b)});
+ const hand=$("dominoHand");hand.innerHTML="";(state.hand||[]).forEach(t=>{const playable=Object.values(endsFor(t)).some(Boolean);const b=tileEl(t,true);b.disabled=!ownTurn()||!playable;b.classList.toggle("domino-playable",ownTurn()&&playable);b.classList.toggle("unplayable",!playable);b.addEventListener("click",()=>chooseTile(t));hand.appendChild(b)});
  const canMove=(state.hand||[]).some(t=>Object.values(endsFor(t)).some(Boolean));
  $("dominoDrawButton").disabled=!ownTurn()||canMove||!(state.pile_count>0);
  $("dominoPassButton").disabled=!ownTurn()||canMove||state.pile_count>0;
@@ -55,7 +58,7 @@ async function applyAction(action,tileId=null,end=null){
  if(busy||!live())return;busy=true;
  try{
   const call=action==="rematch"?sb.rpc("zaki_domino_rematch",{p_match_id:window.ZakiLiveRoom.info.match_id}):sb.rpc("zaki_domino_action",{p_match_id:window.ZakiLiveRoom.info.match_id,p_action:action,p_tile_id:tileId,p_end:end});const {data,error}=await call;
-  if(error)throw error;state=data;selected=null;ends=null;paint();
+  if(error)throw error;if(action==="place"||action==="draw")clickSound();state=data;selected=null;ends=null;paint();
   await window.ZakiLiveRoom.send("game-action",{kind:"domino-state",state:publicState(data)});
   if(data.status==="round_over"||data.status==="finished")showToast(data.last_round_message||"انتهت الجولة.");
  }catch(e){console.warn("domino action",e);showToast(({not_your_turn:"الدور مش دورك.",illegal_move:"النقلة دي غير قانونية.",illegal_end:"الطرف المختار غير متاح.",move_available:"عندك نقلة متاحة.",pile_not_empty:"اسحب من المخزون أولاً.",turn_not_expired:"لسه وقت الدور ما انتهيش."})[e.message]||"تعذر تنفيذ النقلة. حاول مرة أخرى.");}
@@ -77,7 +80,7 @@ async function start(){
 }
 function receive(p){
  if(!p)return;
- if(p.kind==="domino-reaction"){showToast(p.reaction||"👏");return}
+ if(p.kind==="domino-reaction"){const bubble=$("dominoReactionBubble");if(bubble){bubble.textContent=p.reaction||"👏";bubble.hidden=false;clearTimeout(bubble._hide);bubble._hide=setTimeout(()=>bubble.hidden=true,2300);}return}
  if(p.kind!=="domino-state"||!p.state||!state)return;
  const own=state.hand;state={...state,...p.state,hand:own,player_slot:slot(),hand_count:p.state.opponent_hand_count};
  if(state.status==="round_over"||state.status==="finished"){$("dominoRoundResult").hidden=false}
