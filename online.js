@@ -101,7 +101,7 @@ $("liveChatForm")?.addEventListener("submit",async e=>{
  const now=Date.now();if(now-chatLast<1000){showToast("انتظر لحظة قبل إرسال رسالة أخرى.");return;}chatLast=now;
  const ok=await window.ZakiLiveRoom.send("match-chat",{alias:alias(),text:text.slice(0,120),at:now});if(ok){addLiveMessage(alias(),text,true);input.value="";}else showToast("تعذر إرسال الرسالة.");
 });
-$("liveMatchLeave")?.addEventListener("click",async()=>{if(window.ZakiLiveRoom)await window.ZakiLiveRoom.leave();showToast("غادرت المباراة.");const gameScreen=$("aiGameScreen");gameScreen.classList.remove("active","domino-match-active");$("homeScreen").classList.add("active");$("chatLauncher").hidden=false;$("chatLauncher").setAttribute("aria-label","فتح كافيه اللاعبين");$("chatLauncher").title="كافيه اللاعبين";$("chatLauncher").classList.remove("active");});
+$("liveMatchLeave")?.addEventListener("click",async()=>{if(window.ZakiLiveRoom)await window.ZakiLiveRoom.leave();showToast("غادرت المباراة.");const gameScreen=$("aiGameScreen");gameScreen.classList.remove("active","domino-match-active");$("homeScreen").classList.add("active");$("chatLauncher").hidden=false;$("chatLauncher").setAttribute("aria-label","فتح كافيه اللاعبين");$("chatLauncher").title="كافيه اللاعبين";$("chatLauncher").classList.remove("active");$("chatDrawer").classList.remove("open");$("chatDrawer").setAttribute("aria-hidden","true");});
 const params=new URLSearchParams(location.search);const invite=params.get("room");if(invite&&/^[A-F0-9]{16}$/i.test(invite)){setTimeout(()=>joinInvite(invite),350);}
 window.addEventListener("beforeunload",()=>{if(queueChannel)sb.removeChannel(queueChannel);if(liveChannel)sb.removeChannel(liveChannel);});
 })();
