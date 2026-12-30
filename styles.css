@@ -369,3 +369,11 @@ body{background:radial-gradient(ellipse at 50% -20%,#174537 0%,#091b16 48%,#0612
  .domino-snake-piece.domino-horizontal{width:45px;height:28px}
  .domino-snake-piece.domino-vertical{width:29px;height:45px}
 }
+
+/* Match absolute board coordinates to the exact rendered tile dimensions. */
+.domino-snake-piece.domino-horizontal{width:50px!important;height:30px!important;flex-basis:50px!important}
+.domino-snake-piece.domino-vertical{width:32px!important;height:50px!important;flex-basis:32px!important}
+@media(max-width:420px){
+ .domino-snake-piece.domino-horizontal{width:45px!important;height:28px!important;flex-basis:45px!important}
+ .domino-snake-piece.domino-vertical{width:29px!important;height:45px!important;flex-basis:29px!important}
+}
