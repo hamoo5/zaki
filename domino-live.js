@@ -59,7 +59,7 @@ async function applyAction(action,tileId=null,end=null){
  if(busy||!live())return;busy=true;
  try{
   const args={p_match_id:window.ZakiLiveRoom.info.match_id,p_action:action,p_tile_id:tileId,p_end:end};
-  const {data,error}=await sb.rpc("zaki_domino_action",args);
+  const call=action==="rematch"?sb.rpc("zaki_domino_rematch",{p_match_id:window.ZakiLiveRoom.info.match_id}):sb.rpc("zaki_domino_action",args);const {data,error}=await call;
   if(error)throw error;
   if(["place","draw","auto_draw"].includes(action)||["auto_place","auto_draw"].includes(data.event))clickSound();
   state=data;selected=null;paint();
