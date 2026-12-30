@@ -21,7 +21,7 @@ function renderPips(){const counts=Array(7).fill(0);(state.chain||[]).forEach(t=
 function showReveal(){
  const reveal=$("dominoAiReveal"),oppSlot=slot()===1?"2":"1",hand=state.revealed_hands?.[oppSlot];
  reveal.innerHTML="";if(Array.isArray(hand))hand.forEach(t=>reveal.appendChild(tileEl(t,true)));
- reveal.hidden=!Array.isArray(hand);
+ reveal.hidden=!Array.isArray(hand);reveal.parentElement.hidden=!Array.isArray(hand);
 }
 function paint(){
  if(!state)return;ensureExtras();updateOpponent();
