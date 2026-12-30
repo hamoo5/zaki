@@ -30,7 +30,7 @@ function showGhostSlots(stage,layer,ends,onChoose){
  };
  ["left","right"].forEach(end=>{
   const b=document.createElement("button");b.type="button";b.className="domino-ghost-slot";b.dataset.dominoEnd=end;
-  b.setAttribute("aria-label",end==="left"?"وضع القطعة عند الطرف الأيسر":"وضع القطعة عند الطرف الأيمن");
+  b.setAttribute("aria-label",end==="left"?"خانة بداية السلسلة":"خانة نهاية السلسلة");
   b.textContent="＋";b.style.left=Math.max(0,positions[end].x)+"px";b.style.top=Math.max(0,positions[end].y)+"px";
   b.addEventListener("click",()=>onChoose(end));layer.appendChild(b);
  });
