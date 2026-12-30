@@ -136,3 +136,61 @@
 .stats-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 10px}.stat-card{padding:9px 10px;display:flex;align-items:center;gap:8px;min-width:0}.stat-card .stat-icon{font-size:1.1rem}.stat-card b{font-size:1rem;line-height:1.1}.stat-card small{font-size:.68rem;white-space:nowrap}
 .home-tabs{position:relative;z-index:15;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px;margin:8px 0 14px;border:1px solid #ffffff18;border-radius:16px;background:rgba(17,24,48,.92);backdrop-filter:blur(14px)}.home-tab{border:0;border-radius:11px;padding:11px 5px;background:transparent;color:#aeb9d4;font:700 .82rem Cairo,sans-serif;cursor:pointer}.home-tab.active{background:linear-gradient(135deg,#7157e8,#3e79d8);color:#fff;box-shadow:0 5px 16px #4d56bb44}.tab-panel{min-height:210px;animation:tabIn .18s ease-out}.tab-panel[hidden]{display:none!important}@keyframes tabIn{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}.tab-panel .board-grid{margin-top:14px}.challenge-tab-content{max-width:760px;margin:18px auto;display:grid;gap:14px}.seo-section{margin-top:22px;padding:18px 16px;border-radius:18px}.seo-heading h2{font-size:1.15rem}.seo-heading p,.seo-step p,.seo-features p,.faq-item p{font-size:.82rem}
 @media(max-width:600px){.hero{padding:16px 15px 13px;margin-bottom:8px}.hero h1{font-size:1.75rem}.hero p{font-size:.83rem;line-height:1.55}.hero-actions .primary-btn{padding:9px 15px}.stats-row{gap:5px;margin:8px 0}.stat-card{padding:7px 5px;gap:5px;justify-content:center}.stat-card .stat-icon{font-size:.95rem}.stat-card b{font-size:.9rem}.stat-card small{font-size:.59rem}.home-tabs{top:4px;margin:7px 0 12px;padding:4px;gap:3px}.home-tab{font-size:.72rem;padding:10px 2px;line-height:1.35}.game-grid{gap:9px}.game-tile{padding:12px 7px;min-height:112px}.board-grid{gap:9px}.seo-section{padding:14px 12px;margin-top:16px}}
+
+/* Royal Club identity */
+:root{--bg:#071713;--panel:#0d241e;--muted:#a9b9ad;--text:#f5f0df;--cyan:#d7b66b;--violet:#d7b66b;--line:rgba(211,181,105,.2)}
+body{background:radial-gradient(ellipse at 50% -20%,#174537 0%,#091b16 48%,#06120f 100%);font-family:"Cairo",system-ui,sans-serif}
+.ambient-one{background:#b38b3c;opacity:.08}.ambient-two{background:#1d7054;opacity:.12}
+.app-shell{width:min(100% - 34px,860px);padding-top:18px}
+.topbar{margin-bottom:18px;border-bottom:1px solid #d2b56b26;padding-bottom:14px}
+.brand{font-size:25px;letter-spacing:0}.brand-mark{border:1px solid #d8bd78;background:linear-gradient(145deg,#d8bd78,#987337);color:#10221a;box-shadow:0 5px 22px #c69c4c24}
+.brand-dot,.accent{color:#e4c779}
+.profile-chip{border-color:#d8bd7838;background:#d8bd7809}.avatar{background:#d8bd7818}
+.club-status{display:flex;align-items:center;gap:9px;padding:11px 14px;border:1px solid #d4b66a4a;border-radius:12px;background:linear-gradient(100deg,#c9a65316,#0d251e);color:#ead39a;font-size:11px;font-weight:800;box-shadow:inset 0 1px #fff1}
+.club-status i{height:16px;width:1px;background:#d4b66a55}.club-status small{color:#c1c9b7;font-size:10px;font-weight:600}.club-status b{margin-right:auto;font-size:18px;color:#e2c477}
+.club-live-dot{width:8px;height:8px;border-radius:50%;background:#6fd5a3;box-shadow:0 0 0 4px #6fd5a322}
+.club-intro{text-align:center;padding:32px 10px 24px}
+.club-eyebrow{font-size:10px;letter-spacing:3px;color:#cdb16b;font-weight:800}
+.club-intro h1{font-size:clamp(36px,8vw,58px);line-height:1.35;margin:8px 0;color:#f7f0dc;font-weight:900;letter-spacing:-1px}
+.club-intro h1 em{font-style:normal;color:#e1c276;text-shadow:0 4px 24px #d5b05a30}
+.club-intro p{margin:0;color:#a9b8aa;font-size:13px}
+.club-divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:17px auto 0;color:#d4b56c}.club-divider:before,.club-divider:after{content:"";width:70px;height:1px;background:linear-gradient(90deg,transparent,#bd9c56)}.club-divider:after{transform:rotate(180deg)}
+.club-section-head{display:flex;align-items:end;justify-content:space-between;margin:8px 2px 13px}
+.club-section-head span{font-size:11px;color:#d4b56c;font-weight:800}.club-section-head h2{margin:0;font-size:23px;color:#f5efd9}.club-section-head>small{font-size:9px;letter-spacing:2px;color:#9b9d87}
+.royal-games{display:grid;gap:13px}
+.royal-game{position:relative;isolation:isolate;display:grid;grid-template-columns:115px 1fr;grid-template-rows:auto 1fr;gap:3px 15px;align-items:center;width:100%;min-height:174px;padding:18px 20px;border:1px solid #d1ae5b55;border-radius:18px;overflow:hidden;background:linear-gradient(110deg,#102c23,#0a1c17 65%,#0b211a);color:#f4edd9;text-align:right;font:inherit;cursor:pointer;box-shadow:0 12px 30px #0003,inset 0 1px #ffffff0a;transition:transform .18s,border-color .18s}
+.royal-game:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 20% 50%,#d2b05b15,transparent 52%)}
+.royal-game:active{transform:scale(.985)}.royal-game:focus-visible{outline:2px solid #e5c875;outline-offset:3px}
+.royal-pattern{position:absolute;z-index:-1;inset:0 0 0 auto;width:42%;opacity:.15;pointer-events:none}
+.chess-pattern{background-image:conic-gradient(#d5b66c 25%,transparent 0 50%,#d5b66c 0 75%,transparent 0);background-size:34px 34px;mask-image:linear-gradient(90deg,transparent,#000)}
+.domino-pattern{background-image:radial-gradient(#e0c77d 2px,transparent 2.5px);background-size:19px 19px;mask-image:linear-gradient(90deg,transparent,#000)}
+.backgammon-pattern{background:repeating-conic-gradient(from 0deg at 50% 50%,#d9b96c 0 10deg,transparent 10deg 20deg);mask-image:linear-gradient(90deg,transparent,#000)}
+.royal-number{grid-column:2;grid-row:1;color:#bda467;font-size:9px;letter-spacing:2px;font-weight:800}
+.royal-piece{grid-column:1;grid-row:1/3;align-self:center;justify-self:center;display:grid;place-items:center;width:92px;height:92px;border:1px solid #d2b46a66;border-radius:50%;background:radial-gradient(circle,#c7a75a22,#0c2019 70%);color:#e0c276;font-size:55px;text-shadow:0 5px 16px #d8b96835}
+.domino-piece{font-size:59px;transform:rotate(90deg)}
+.royal-copy{grid-column:2;grid-row:2;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.royal-copy>b{font-size:25px;font-weight:900;line-height:1.4}.royal-copy>small{font-size:11px;color:#aebbac;line-height:1.8}.royal-copy>strong{display:inline-flex;align-items:center;gap:12px;margin-top:8px;padding:6px 14px;border:1px solid #d7b96f;border-radius:8px;background:linear-gradient(135deg,#e3ca83,#b28c42);color:#14231a;font-size:11px;box-shadow:0 3px 0 #765c2d}.royal-copy>strong i{font-style:normal;font-size:15px}
+.royal-domino{background:linear-gradient(110deg,#172b24,#0b1d18 65%,#0c211a)}.royal-backgammon{background:linear-gradient(110deg,#2b2418,#101d17 65%,#0c211a)}
+.club-online{margin-top:25px;padding:17px;border:1px solid #d1ae5b3d;border-radius:17px;background:linear-gradient(145deg,#10271f,#091914);box-shadow:0 12px 28px #0002}
+.club-online-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;color:#e3c477;font-size:14px;font-weight:900}.club-online-heading small{font-size:9px;color:#a6ad98;font-weight:600}
+.club-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.royal-action{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:13px 12px;border-radius:11px;text-align:right;font:inherit;cursor:pointer}
+.royal-action b{font-size:12px}.royal-action small{font-size:9px;line-height:1.7}
+.gold-action{border:1px solid #e0c47c;background:linear-gradient(135deg,#e4cb88,#b48d45);color:#17241a;box-shadow:0 4px 0 #795f30}.gold-action small{color:#39402d}
+.outline-action{border:1px solid #c8a85e88;background:#ffffff05;color:#e6d19b}.outline-action small{color:#aeb8a9}
+.club-online-note{margin:12px 0 0;color:#a4b1a4;font-size:10px;line-height:1.8}
+.club-seo{border-top-color:#d4b66a25}.club-seo .seo-heading h2{color:#f0e8d2}.club-seo .seo-step,.club-seo .faq-item{background:#0e241c;border-color:#d4b66a26}.club-seo .seo-step>span{background:#c6a65b1c;color:#e1c477}
+.club-seo .faq-item summary:after{color:#d9bd76}
+.legacy-stats{display:none!important}
+.primary-btn{background:linear-gradient(135deg,#e7cf8b,#b68f48);color:#17241a;box-shadow:0 6px 0 #765d31,0 13px 28px #c5a25420}
+.icon-btn{border-color:#d2b46a55;background:#d2b46a0d;color:#f4e5b9}
+.ai-game-top{border-bottom:1px solid #d2b46a30;padding-bottom:12px}.ai-game-top small{color:#b4b9a7}
+.ai-status{border-color:#d2b46a55;background:#d2b46a12;color:#f0d995}
+.chess-board{border-color:#8a7040;box-shadow:0 16px 40px #0008}.chess-square.light{background:#e7d9b9}.chess-square.dark{background:#718875}
+.domino-chain{border-color:#80623a;box-shadow:inset 0 0 0 2px #c2a56b,0 8px 18px #0005}
+.bg-board-wrap{border-color:#74512e}
+.chat-launcher{background:linear-gradient(135deg,#dfc477,#a77e35);color:#16231a;border-color:#f0d88f}
+.chat-drawer{background:#0d241c;border-color:#d2b46a55}.chat-header{background:#d2b46a12}
+.random-opponent-btn{border-color:#d2b46a66;background:linear-gradient(110deg,#d2b46a20,#0e2a20);color:#f3e7c2}
+@media(max-width:600px){.app-shell{padding-top:12px}.topbar{margin-bottom:13px}.club-status{padding:9px 10px;gap:7px;font-size:10px}.club-status small{font-size:9px}.club-intro{padding:25px 8px 19px}.club-intro h1{font-size:39px}.royal-game{grid-template-columns:91px 1fr;min-height:156px;padding:14px 13px;gap:3px 10px}.royal-piece{width:75px;height:75px;font-size:45px}.royal-copy>b{font-size:22px}.royal-copy>small{font-size:10px}.royal-copy>strong{margin-top:6px;padding:5px 11px}.club-online{padding:13px}.club-actions{grid-template-columns:1fr}.club-online-heading{font-size:12px}}
+@media(min-width:700px){.royal-games{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.royal-game{grid-template-columns:1fr;grid-template-rows:100px auto;min-height:290px;text-align:center;padding:18px 13px}.royal-number{grid-column:1;grid-row:1;justify-self:center}.royal-piece{grid-column:1;grid-row:1;align-self:end;width:78px;height:78px;font-size:45px}.royal-copy{grid-column:1;grid-row:2;align-items:center}.royal-copy>b{font-size:22px}}
