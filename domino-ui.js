@@ -43,8 +43,11 @@ function calculateSnakeLayout(tiles,anchorId,availableWidth,visibleHeight){
  const positions=[{tile:anchorTile,x:centerX,y:centerY,w:verticalW,h:verticalH,vertical:true,horizontal:false,anchor:true}];
  positions.push(...upper.positions,...lower.positions);
  const upperEnd=upper.positions[upper.positions.length-1],lowerEnd=lower.positions[lower.positions.length-1];
- if(upperEnd)upperEnd.chainEnd="left",upperEnd.edge=upperEnd.horizontal?"left":(upperEnd.direction<0?"top":"bottom");
- if(lowerEnd)lowerEnd.chainEnd="right",lowerEnd.edge=lowerEnd.horizontal?"right":(lowerEnd.direction>0?"bottom":"top");
+ if(upperEnd)upperEnd.chainEnd="left",upperEnd.edgeLeft=upperEnd.horizontal?"left":(upperEnd.direction<0?"top":"bottom");
+ if(lowerEnd)lowerEnd.chainEnd="right",lowerEnd.edgeRight=lowerEnd.horizontal?"right":(lowerEnd.direction>0?"bottom":"top");
+ const anchorPosition=positions[0];
+ if(!upperEnd)anchorPosition.chainEnd=anchorPosition.chainEnd?anchorPosition.chainEnd+" left":"left",anchorPosition.edgeLeft="top";
+ if(!lowerEnd)anchorPosition.chainEnd=anchorPosition.chainEnd?anchorPosition.chainEnd+" right":"right",anchorPosition.edgeRight="bottom";
  return {positions,height,anchorIndex,anchor:anchorTile,width,centerY,turns:positions.filter(p=>p.horizontal).length,upperEnd,lowerEnd};
 }
 function renderSnake(container,tiles,makeTile,anchorId){
@@ -58,7 +61,7 @@ function renderSnake(container,tiles,makeTile,anchorId){
   const node=makeTile(p.tile,!!p.vertical);node.dataset.tileId=String(p.tile.id);node.classList.add("domino-snake-piece");
   node.style.position="absolute";node.style.left=p.x+"px";node.style.top=p.y+"px";node.style.transform="translate(-50%,-50%)";node.style.zIndex=p.anchor?"4":p.horizontal?"3":"2";
   if(p.anchor)node.classList.add("domino-snake-anchor");
-  if(p.chainEnd){node.dataset.chainEnd=p.chainEnd;node.dataset.chainEdge=p.edge||"bottom";}
+  if(p.chainEnd){node.dataset.chainEnd=p.chainEnd;if(p.edgeLeft)node.dataset.chainEdgeLeft=p.edgeLeft;if(p.edgeRight)node.dataset.chainEdgeRight=p.edgeRight;}
   layout.appendChild(node);
  });
  container.appendChild(layout);
@@ -70,7 +73,7 @@ function showGhostSlots(stage,layer,ends,onChoose){
  layer.hidden=false;
  const stageRect=stage.getBoundingClientRect(),a=first.getBoundingClientRect(),b=last.getBoundingClientRect();
  const slot=(rect,edge)=>edge==="top"?{x:rect.left-stageRect.left+rect.width/2-16,y:rect.top-stageRect.top-25}:edge==="bottom"?{x:rect.left-stageRect.left+rect.width/2-16,y:rect.bottom-stageRect.top-7}:edge==="left"?{x:rect.left-stageRect.left-25,y:rect.top-stageRect.top+rect.height/2-16}:{x:rect.right-stageRect.left-7,y:rect.top-stageRect.top+rect.height/2-16};
- const positions={left:slot(a,first.dataset.chainEdge||"top"),right:slot(b,last.dataset.chainEdge||"bottom")};
+ const positions={left:slot(a,first.dataset.chainEdgeLeft||"top"),right:slot(b,last.dataset.chainEdgeRight||"bottom")};
  ["left","right"].forEach(end=>{const b=document.createElement("button");b.type="button";b.className="domino-ghost-slot";b.dataset.dominoEnd=end;b.setAttribute("aria-label",end==="left"?"طرف السلسلة العلوي":"طرف السلسلة السفلي");b.textContent="＋";b.style.left=Math.max(0,positions[end].x)+"px";b.style.top=Math.max(0,positions[end].y)+"px";b.addEventListener("click",()=>onChoose(end));layer.appendChild(b);});
 }
 function resetStats(){const btn=$("dominoStatsToggle"),box=$("dominoPipStats");if(!btn||!box)return;box.hidden=true;btn.setAttribute("aria-expanded","false");btn.textContent="▦";btn.setAttribute("aria-label","إظهار إحصاء الأرقام");}
