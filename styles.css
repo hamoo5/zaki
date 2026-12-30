@@ -110,3 +110,23 @@
 .pool-scoreline span{padding:7px 10px;border-radius:10px;background:#ffffff0a}
 .pool-panel .ai-help{max-width:560px;margin:10px auto 14px}
 @media(max-width:420px){.pool-table-wrap{padding:6px;border-width:6px;border-radius:13px}.pool-scoreline{font-size:10px}}
+
+/* SEO landing content */
+.topbar-actions{display:flex;align-items:center;gap:10px}
+.radio-toggle{display:flex;align-items:center;gap:6px;min-height:39px;padding:6px 10px;border:1px solid #65e7df42;border-radius:13px;background:#65e7df0d;color:#eaffff;font:800 10px Cairo,system-ui;cursor:pointer}
+.radio-toggle .radio-icon{font-size:15px}.radio-state{padding:2px 6px;border-radius:7px;background:#ffffff12;color:#9fece4;font-size:9px}
+.radio-toggle.playing{border-color:#65e7df99;background:#65e7df1a}.radio-toggle.playing .radio-state{background:#65e7df;color:#10152b}
+.seo-section{margin-top:34px;padding:20px 0;border-top:1px solid var(--line)}.seo-heading{margin-bottom:15px}
+.seo-heading h2{margin:4px 0 6px;font-size:clamp(18px,4vw,23px);line-height:1.5}.seo-heading>p{margin:0;color:var(--muted);font-size:12px;line-height:1.9}
+.seo-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.seo-step{padding:14px 11px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#ffffff0b,#ffffff04)}
+.seo-step>span{display:grid;place-items:center;width:34px;height:34px;margin-bottom:9px;border-radius:11px;background:#9b83ff20;font-size:19px}
+.seo-step h3,.seo-features h3{margin:0 0 5px;font-size:12px}.seo-step p,.seo-features p{margin:0;color:var(--muted);font-size:10px;line-height:1.85}
+.seo-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.seo-features article{display:flex;align-items:flex-start;gap:10px;padding:13px 11px;border:1px solid var(--line);border-radius:14px;background:#ffffff08}.seo-features article>span{font-size:20px}
+.faq-list{display:grid;gap:8px}.faq-item{border:1px solid var(--line);border-radius:13px;background:#ffffff08;overflow:hidden}
+.faq-item summary{position:relative;cursor:pointer;list-style:none;padding:13px 14px;font-size:12px;font-weight:800}.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"＋";position:absolute;left:14px;color:var(--cyan);font-size:16px;top:9px}.faq-item[open] summary::after{content:"−"}
+.faq-item p{margin:0;padding:0 14px 14px;color:var(--muted);font-size:11px;line-height:1.95}
+.random-opponent-btn{display:flex;justify-content:center;align-items:center;gap:9px;width:100%;margin:12px 0 0;padding:13px;border:1px solid #9b83ff66;border-radius:14px;background:linear-gradient(110deg,#9b83ff20,#65e7df12);color:#fff;font:900 12px Cairo,system-ui;cursor:pointer}
+.random-opponent-btn span{padding:3px 7px;border-radius:7px;background:#ffffff12;color:#d2c9ff;font-size:9px}
+@media(max-width:520px){.app-shell{padding-top:13px}.topbar{gap:7px;margin-bottom:24px}.topbar-actions{gap:6px}.radio-toggle{gap:4px;padding:5px 7px;font-size:9px;min-height:36px}.radio-state{font-size:8px}.profile-chip{padding:5px 7px;gap:6px}.profile-chip .avatar{width:29px;height:29px}.seo-section{margin-top:25px;padding-top:17px}.seo-steps{gap:6px}.seo-step{padding:11px 8px}.seo-step h3{font-size:10px}.seo-step p{font-size:9px}.seo-features{gap:7px}.seo-features article{gap:7px;padding:10px 8px}}
+@media(max-width:360px){#radioLabel{max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.radio-icon{display:none}}
