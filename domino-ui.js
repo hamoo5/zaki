@@ -68,7 +68,7 @@ function renderSnake(container,tiles,makeTile,anchorId){
  const layout=document.createElement("div");layout.className="domino-snake-layout domino-portrait-layout";layout.style.position="relative";layout.style.width="100%";layout.style.height=result.height+"px";layout.style.minHeight=result.height+"px";layout.style.direction="ltr";
  result.positions.forEach(p=>{
   const node=makeTile(p.tile,!!p.vertical);node.dataset.tileId=String(p.tile.id);node.classList.add("domino-snake-piece");
-  node.style.position="absolute";node.style.left=p.x+"px";node.style.top=p.y+"px";node.style.width=p.w+"px";node.style.height=p.h+"px";node.style.flexBasis=p.w+"px";node.style.transform="translate(-50%,-50%)";node.style.zIndex=p.anchor?"4":p.horizontal?"3":"2";
+  node.style.position="absolute";node.style.left=p.x+"px";node.style.top=p.y+"px";node.style.setProperty("width",p.w+"px","important");node.style.setProperty("height",p.h+"px","important");node.style.setProperty("flex-basis",p.w+"px","important");node.style.transform="translate(-50%,-50%)";node.style.zIndex=p.anchor?"4":p.horizontal?"3":"2";
   if(p.anchor)node.classList.add("domino-snake-anchor");
   if(p.chainEnd){node.dataset.chainEnd=p.chainEnd;if(p.edgeLeft)node.dataset.chainEdgeLeft=p.edgeLeft;if(p.edgeRight)node.dataset.chainEdgeRight=p.edgeRight;}
   layout.appendChild(node);
