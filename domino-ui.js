@@ -13,15 +13,18 @@ function traceVerticalBranch(items,side,config,startY,height){
  let last={x:centerX,y:startY,w:verticalW,h:anchorHeight,anchor:true,vertical:true,horizontal:false};
  const positions=[];
  for(const tile of items){
-  const x=last.x;
-  const y=last.y+direction*(last.h/2+verticalH/2);
+  const isDouble=Number(tile.a)===Number(tile.b);
+  const pieceW=isDouble?tileW:verticalW;
+  const pieceH=isDouble?tileH:verticalH;
+  const y=last.y+direction*(last.h/2+pieceH/2);
   const innerEdge=side==="upper"?startY-anchorHeight/2:startY+anchorHeight/2;
-  const fits=direction<0?y-verticalH/2>= (side==="upper"?pad:innerEdge)-0.01:y+verticalH/2<= (side==="upper"?innerEdge:height-pad)+0.01;
+  const fits=direction<0?y-pieceH/2>=(side==="upper"?pad:innerEdge)-0.01:y+pieceH/2<=(side==="upper"?innerEdge:height-pad)+0.01;
   if(fits){
-   const p={tile,x,y,w:verticalW,h:verticalH,vertical:true,horizontal:false,direction,column};
+   const p={tile,x:last.x,y,w:pieceW,h:pieceH,vertical:!isDouble,horizontal:isDouble,direction,column,double:isDouble};
    positions.push(p);last=p;
   }else if(column<2){
-   const p={tile,x:last.x+outward*(last.w/2+tileW/2),y:last.y,w:tileW,h:tileH,vertical:false,horizontal:true,direction:outward,column};
+   // The turning tile is always horizontal; the next lane is placed farther outward.
+   const p={tile,x:last.x+outward*(last.w/2+tileW/2),y:last.y,w:tileW,h:tileH,vertical:false,horizontal:true,direction:outward,column,corner:true,double:Number(tile.a)===Number(tile.b)};
    positions.push(p);last=p;direction*=-1;column++;
   }else{
    throw new Error("Portrait domino path capacity exceeded");
