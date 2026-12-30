@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const modal=$("onlineModal"),status=$("onlineModalStatus"),actions=$("onlineModalActions");
 if(!modal||typeof sb==="undefined"||!sb)return;
-let mode="random",selectedGame="",queueChannel=null,liveChannel=null,matchInfo=null,inviteUrl="",joining=false,attempting=false,chatLast=0;
+let mode="random",selectedGame="",queueChannel=null,liveChannel=null,matchInfo=null,inviteUrl="",joining=false,attempting=false,chatLast=0,gameOpened=false;
 const gameNames={chess:"الشطرنج",domino:"الدومينو",backgammon:"الطاولة"};
 const alias=()=>typeof getZakiAlias==="function"?getZakiAlias():"لاعب ذكي";
 function showModal(nextMode){mode=nextMode;selectedGame="";modal.hidden=false;modal.setAttribute("aria-hidden","false");$("onlineModalTitle").textContent=mode==="random"?"ابحث عن منافس":"أنشئ غرفة خاصة";$("onlineModalDesc").textContent=mode==="random"?"اختر اللعبة وسنبحث عن لاعب ينتظر نفس الطاولة.":"اختر اللعبة لإنشاء رابط دعوة خاص.";status.textContent="اختر لعبة للمتابعة.";actions.hidden=true;$("onlineShareInvite").hidden=true;$("onlineCopyInvite").hidden=true;document.querySelectorAll("[data-online-game]").forEach(b=>b.classList.remove("selected"));}
@@ -17,7 +17,7 @@ async function startQueue(game){
  selectedGame=game;attempting=false;await ensurePlayer();setStatus("جارٍ الاتصال بطاولة "+gameNames[game]+"…");
  queueChannel=sb.channel("zaki-queue-"+game,{config:{private:true,broadcast:{self:false},presence:{key:String(playerId)}}});
  queueChannel.on("presence",{event:"sync"},()=>{const count=Object.keys(queueChannel.presenceState()).length;if(count>=2)tryMatch();});
- queueChannel.on("broadcast",{event:"match-found"},({payload})=>{if(payload&&payload.match_id)activateMatch(payload);});
+ queueChannel.on("broadcast",{event:"match-found"},({payload})=>{if(payload&&payload.match_id)activateMatch({...payload,player_slot:payload.player1===playerId?1:2});});
  queueChannel.subscribe(async s=>{if(s==="SUBSCRIBED"){await queueChannel.track({alias:alias(),game,joined_at:new Date().toISOString()});setStatus("أنت في قائمة انتظار "+gameNames[game]+".
 نبحث عن لاعب آخر…");const count=Object.keys(queueChannel.presenceState()).length;if(count>=2)tryMatch();}else if(s==="CHANNEL_ERROR"||s==="TIMED_OUT"){setStatus("تعذر الاتصال بطاولة الانتظار. حاول مرة أخرى.");}});
 }
@@ -61,7 +61,7 @@ function addLiveMessage(name,text,self=false){
 async function joinLive(info){
  if(liveChannel)return;
  liveChannel=sb.channel("zaki-live-"+info.match_id,{config:{private:true,broadcast:{self:false},presence:{key:String(playerId)}}});
- liveChannel.on("presence",{event:"sync"},()=>{const count=Object.keys(liveChannel.presenceState()).length;$("liveMatchState").textContent=count>=2?"المنافس متصل — المباراة مباشرة":"بانتظار اتصال المنافس…";if(info.status==="active"&&count>=2)liveChannel.send({type:"broadcast",event:"match-ready",payload:{game:info.game}});});
+ liveChannel.on("presence",{event:"sync"},()=>{const count=Object.keys(liveChannel.presenceState()).length;$("liveMatchState").textContent=count>=2?"المنافس متصل — المباراة مباشرة":"بانتظار اتصال المنافس…";if(count>=2&&!gameOpened){gameOpened=true;openGame(info.game);closeModal();}if(info.status==="active"&&count>=2)liveChannel.send({type:"broadcast",event:"match-ready",payload:{game:info.game}});});
  liveChannel.on("broadcast",{event:"match-chat"},({payload})=>{if(payload&&payload.sender!==String(playerId))addLiveMessage(payload.alias,payload.text,false);});
  liveChannel.on("broadcast",{event:"game-action"},({payload})=>{if(payload&&payload.sender!==String(playerId)&&typeof window.onZakiLiveAction==="function")window.onZakiLiveAction(payload);});
  liveChannel.on("broadcast",{event:"match-ready"},()=>{$("liveMatchState").textContent="اللاعبان متصلان — جاهزون للعب.";});
@@ -72,7 +72,7 @@ async function joinLive(info){
    $("liveMatchTitle").textContent=gameNames[info.game]+" · مباراة مباشرة";
    $("liveMatchBar").hidden=false;
    setStatus(info.status==="active"?"تم الاتصال بالطاولة. افتح اللعبة وابدأ اللعب.":"الغرفة جاهزة. أرسل الدعوة وانتظر صديقك.");
-   if(info.status==="active"){openGame(info.game);closeModal();}
+   if(info.status==="active"){gameOpened=true;openGame(info.game);closeModal();}
   }else if(s==="CHANNEL_ERROR"||s==="TIMED_OUT"){$("liveMatchState").textContent="فشل الاتصال بقناة المباراة.";}
  });
  window.ZakiLiveRoom={
