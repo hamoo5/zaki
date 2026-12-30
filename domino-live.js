@@ -25,7 +25,7 @@ function showReveal(){
 }
 function paint(){
  if(!state)return;ensureExtras();updateOpponent();
- $("dominoStatus").textContent=state.status==="finished"?"انتهت المباراة":state.status==="round_over"?"انتهت الجولة — الجولة التالية تبدأ تلقائياً":ownTurn()?"دورك — اختار قطعة مضيئة.":"دور المنافس…";
+ $("dominoStatus").textContent=state.status==="finished"?"انتهت المباراة":state.status==="round_over"?"انتهت الجولة — نستعد للجولة الجديدة":ownTurn()?"دورك — اختار قطعة مضيئة.":"دور المنافس…";
  $("dominoOpponentCount").textContent=state.hand_count??0;
  $("dominoMatchHuman").textContent=state.scores?.[String(slot())]??0;
  $("dominoMatchAI").textContent=state.scores?.[String(slot()===1?2:1)]??0;
