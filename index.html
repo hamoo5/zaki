@@ -1,9 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10152b">
+  <meta name="description" content="العب ألعاب ذكاء وتفكير مجانًا على ذكي. اختبر الذاكرة وسرعة البديهة، العب الشطرنج والدومينو والطاولة ضد الكمبيوتر، اجمع نقاط الخبرة وتحدَّ أصدقاءك من الموبايل دون تحميل.">
+  <meta name="keywords" content="ألعاب ذكاء, ألعاب ذهنية, ألعاب تفكير, ألعاب مجانية, شطرنج, دومينو, طاولة, ألعاب أونلاين, تحدي الأصدقاء, ذكي">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://zaki-4ox.pages.dev/">
+  <meta property="og:type" content="website"><meta property="og:locale" content="ar_EG">
+  <meta property="og:title" content="ذكي | ألعاب ذكاء وتفكير وتحديات مجانية">
+  <meta property="og:description" content="اختبر مهاراتك في ألعاب سريعة، اجمع نقاط الخبرة، وتحدَّ أصدقاءك. العب مجانًا من المتصفح دون تحميل.">
+  <meta property="og:url" content="https://zaki-4ox.pages.dev/"><meta name="twitter:card" content="summary">
+  <title>ذكي | ألعاب ذكاء وتفكير مجانية وتحديات أصدقاء</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ذكي","url":"https://zaki-4ox.pages.dev/","inLanguage":"ar","description":"موقع ألعاب ذهنية وترفيهية مجانية يعمل من المتصفح."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل موقع ذكي مجاني؟","acceptedAnswer":{"@type":"Answer","text":"نعم، يمكنك لعب الألعاب المتاحة مجانًا من المتصفح دون اشتراك."}},{"@type":"Question","name":"كيف أتحدى صديقي؟","acceptedAnswer":{"@type":"Answer","text":"استخدم زر تحدي صاحبك بعد انتهاء اللعبة لمشاركة رابط التحدي. بعض ألعاب الطاولة تفتح حاليًا ضد الكمبيوتر، واللعب المباشر بين صديقين ما زال قيد التطوير."}},{"@type":"Question","name":"كيف أجمع نقاط الخبرة؟","acceptedAnswer":{"@type":"Answer","text":"أكمل الجولات والألعاب لتحصل على نقاط خبرة تساعدك على رفع مستواك."}},{"@type":"Question","name":"هل أحتاج إلى تحميل تطبيق؟","acceptedAnswer":{"@type":"Answer","text":"لا، يمكنك فتح ذكي واللعب مباشرة من متصفح الهاتف أو الكمبيوتر دون تحميل."}}]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="ذكي - الرئيسية"><span class="brand-mark">ذ</span><span>ذكي<span class="brand-dot">.</span></span></a>
+      <div class="topbar-actions">
+        <div class="profile-chip"><span class="avatar">🧠</span><span><b id="levelLabel">المستوى 1</b><small id="xpLabel">0 نقطة خبرة</small></span></div>
+      </div>
+    </header>
+
+    <section id="homeScreen" class="screen active">
       <div class="hero">
         <div class="eyebrow"><span class="pulse"></span> عالم الألعاب مفتوح</div>
         <h1>اختار لعبتك<br>وشغّل عقلك<span class="accent">!</span></h1>
-        <p>مجموعة ألعاب ذهنية وترفيهية متنوعة. العب اللعبة اللي تحبها أو ادخل جولة عشوائية، واجمع الخبرة وافتح مستويات جديدة.</p>
+        <p>ألعاب ذكاء وتحديات ممتعة — اختار قسمك وابدأ اللعب فورًا.</p>
         <div class="hero-actions"><button id="playButton" class="primary-btn">ابدأ جولة متنوعة <span>←</span></button></div><div class="play-note"><span>🎮</span> اختار لعبة من المجموعة أو العب جولة عشوائية</div>
       </div>
+      <div class="section-heading solo-heading"><div><span class="section-kicker">العب الآن</span><h2>ألعاب سريعة وفردية</h2></div><span class="live-tag">6 ألعاب</span></div>
       <div class="stats-row">
         <div class="stat-card"><span class="stat-icon">🏆</span><div><b id="bestScore">0</b><small>أفضل نتيجة</small></div></div>
         <div class="stat-card"><span class="stat-icon">🎮</span><div><b id="gamesPlayed">0</b><small>جولة مكتملة</small></div></div>
@@ -35,10 +69,7 @@
       </div>
       </section>
       <section class="tab-panel" id="panelChallenge" role="tabpanel" aria-labelledby="tabChallenge" hidden>
-        <div class="challenge-tab-content">
-          <div class="challenge-note"><span>⚔️</span><div><b>تحدّى صاحبك بالرابط</b><small>بعد انتهاء الجولة أو المباراة، اضغط «اتحدّى صاحبك» لنسخ رابط نتيجتك وابعته لصاحبك. يفتح الرابط اللعبة المناسبة ويحاول يتفوّق عليك. ألعاب الطاولة حاليًا ضد الكمبيوتر وليست لعبًا مباشرًا بين شخصين.</small></div></div>
-          <button type="button" id="randomOpponentButton" class="random-opponent-btn">🎲 ابحث عن منافس عشوائي <span>قريبًا</span></button>
-        </div>
+        <div class="challenge-tab-content"><div class="challenge-note"><span>⚔️</span><div><b>تحدّى صاحبك بالرابط</b><small>بعد انتهاء الجولة أو المباراة، اضغط «اتحدّى صاحبك» لنسخ رابط نتيجتك وابعته لصاحبك. يفتح الرابط اللعبة المناسبة ويحاول يتفوّق عليك. ألعاب الطاولة حاليًا ضد الكمبيوتر وليست لعبًا مباشرًا بين شخصين.</small></div></div><button type="button" id="randomOpponentButton" class="random-opponent-btn">🎲 ابحث عن منافس عشوائي <span>قريبًا</span></button></div>
       </section>
       <section class="seo-section" aria-labelledby="how-to-play-title">
         <div class="seo-heading"><span class="section-kicker">ابدأ رحلتك</span><h2 id="how-to-play-title">كيف تلعب وتتنافس في ذكي؟</h2><p>ابدأ في ثوانٍ، واختبر مهاراتك في مجموعة ألعاب ذهنية وترفيهية.</p></div>
