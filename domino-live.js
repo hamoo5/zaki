@@ -25,7 +25,7 @@ function paint(){
  if(!state)return;ensureExtras();
  $("dominoStatus").textContent=state.status==="finished"?"انتهت المباراة":ownTurn()?"دورك — اختار قطعة أو اسحب عند عدم وجود نقلة.":"دور المنافس…";
  $("dominoMatchHuman").textContent=state.scores?.[String(slot())]??0;
- $("dominoMatchAI").textContent=state.scores?.[String(slot()===1?2:1)]??0;
+ $("dominoMatchAI").textContent=state.scores?.[String(slot()===1?2:1)]??0;const opponentLabel=document.querySelector(".domino-match-score div:last-child small");if(opponentLabel)opponentLabel.textContent="المنافس";
  $("aiDominoCount").textContent=state.hand_count??0;$("dominoBoneyardCount").textContent=state.pile_count??0;
  const chain=$("dominoChain");chain.innerHTML="";if(!state.chain?.length){const s=document.createElement("span");s.className="chain-empty";s.textContent="ابدأ أول قطعة هنا";chain.appendChild(s)}else state.chain.forEach(t=>chain.appendChild(tileEl(t,t.a===t.b)));
  const hand=$("dominoHand");hand.innerHTML="";(state.hand||[]).forEach(t=>{const playable=Object.values(endsFor(t)).some(Boolean);const b=tileEl(t,true);b.disabled=!ownTurn()||!playable;b.classList.toggle("unplayable",!playable);b.addEventListener("click",()=>chooseTile(t));hand.appendChild(b)});
@@ -36,7 +36,7 @@ function paint(){
  $("dominoEnds").querySelectorAll("[data-domino-end]").forEach(b=>{const ok=ends&&ends[b.dataset.dominoEnd];b.disabled=!ok;b.classList.toggle("live-legal-end",!!ok)});
  $("dominoPlayArea").hidden=state.status==="finished";
  $("dominoRoundResult").hidden=state.status!=="round_over";
- $("dominoMatchResult").hidden=state.status!=="finished";
+ $("dominoMatchResult").hidden=state.status!=="finished";const replay=$("dominoPlayAgain");if(replay)replay.textContent="🔄 إعادة المباراة";
  if(state.status==="round_over"||state.status==="finished"){
   const winner=state.last_round_winner===playerId?"أنت كسبت الجولة":state.last_round_winner?"المنافس كسب الجولة":"تعادل";
   $("dominoRoundWinner").textContent=winner;$("dominoRoundDetail").textContent=(state.last_round_message||"انتهت الجولة")+(state.last_round_points?" · "+state.last_round_points+" نقطة":" · بدون نقاط");
@@ -50,11 +50,11 @@ function paint(){
   }
  }
 }
-function publicState(s){return {match_id:s.match_id,event:s.event,chain:s.chain,current_player:s.current_player,scores:s.scores,round_no:s.round_no,passes:s.passes,status:s.status,turn_started_at:s.turn_started_at,hand_count:s.hand_count,pile_count:s.pile_count,last_round_winner:s.last_round_winner,last_round_points:s.last_round_points,last_round_message:s.last_round_message,player_slot:s.player_slot}}
+function publicState(s){return {match_id:s.match_id,event:s.event,chain:s.chain,current_player:s.current_player,scores:s.scores,round_no:s.round_no,passes:s.passes,status:s.status,turn_started_at:s.turn_started_at,opponent_hand_count:(s.hand||[]).length,pile_count:s.pile_count,last_round_winner:s.last_round_winner,last_round_points:s.last_round_points,last_round_message:s.last_round_message,player_slot:s.player_slot}}
 async function applyAction(action,tileId=null,end=null){
  if(busy||!live())return;busy=true;
  try{
-  const {data,error}=await sb.rpc("zaki_domino_action",{p_match_id:window.ZakiLiveRoom.info.match_id,p_action:action,p_tile_id:tileId,p_end:end});
+  const call=action==="rematch"?sb.rpc("zaki_domino_rematch",{p_match_id:window.ZakiLiveRoom.info.match_id}):sb.rpc("zaki_domino_action",{p_match_id:window.ZakiLiveRoom.info.match_id,p_action:action,p_tile_id:tileId,p_end:end});const {data,error}=await call;
   if(error)throw error;state=data;selected=null;ends=null;paint();
   await window.ZakiLiveRoom.send("game-action",{kind:"domino-state",state:publicState(data)});
   if(data.status==="round_over"||data.status==="finished")showToast(data.last_round_message||"انتهت الجولة.");
@@ -79,7 +79,7 @@ function receive(p){
  if(!p)return;
  if(p.kind==="domino-reaction"){showToast(p.reaction||"👏");return}
  if(p.kind!=="domino-state"||!p.state||!state)return;
- const own=state.hand;state={...state,...p.state,hand:own,player_slot:slot(),hand_count:p.state.hand_count};
+ const own=state.hand;state={...state,...p.state,hand:own,player_slot:slot(),hand_count:p.state.opponent_hand_count};
  if(state.status==="round_over"||state.status==="finished"){$("dominoRoundResult").hidden=false}
  paint();timeoutKey="";
 }
@@ -94,7 +94,7 @@ document.addEventListener("click",e=>{
  e.preventDefault();e.stopImmediatePropagation();
  if(b.id==="dominoDrawButton")applyAction("draw");
  else if(b.id==="dominoPassButton")applyAction("pass");
- else if(b.id==="dominoNextRound")applyAction("next_round");
+ else if(b.id==="dominoNextRound")applyAction("next_round");else if(b.id==="dominoPlayAgain")applyAction("rematch");
 },true);
 $("dominoEnds")?.addEventListener("click",e=>{
  if(!live()||!activeGame()||!selected)return;
