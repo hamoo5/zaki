@@ -59,7 +59,7 @@
           <button type="button" id="randomOpponentButton" class="royal-action gold-action"><b>🎲 ابحث عن منافس عشوائي</b><small>انضم إلى طاولة وانتظر لاعباً آخر</small></button>
           <button type="button" id="createRoomButton" class="royal-action outline-action"><b>⚔️ أنشئ غرفة خاصة</b><small>شارك رابط دعوتك مع صديق</small></button>
         </div>
-        <p class="club-online-note">اختر اللعبة، وابحث عن لاعب أو أنشئ طاولة خاصة بدعوة.</p>
+        <p class="club-online-note">المطابقة والغرف الخاصة متاحتان للشطرنج حالياً. نضيف مزامنة الدومينو والطاولة تباعاً.</p>
       </section>
       <section class="seo-section club-seo" aria-labelledby="how-to-play-title">
         <div class="seo-heading"><span class="section-kicker">تقاليد النادي</span><h2 id="how-to-play-title">مرحباً بك على طاولات ذكي</h2><p>اختر لعبتك المفضلة، تعرّف على قواعدها، وابدأ منافسة هادئة تليق بمحبي الألعاب الكلاسيكية.</p></div>
@@ -73,8 +73,8 @@
         <div class="seo-heading"><span class="section-kicker">دليل النادي</span><h2 id="faq-title">أسئلة شائعة</h2></div>
         <div class="faq-list">
           <details class="faq-item"><summary>ما الألعاب المتاحة في نادي ذكي؟</summary><p>الشطرنج والدومينو والطاولة، ويمكنك بدء مباراة ضد الكمبيوتر مباشرة.</p></details>
-          <details class="faq-item"><summary>هل يمكنني اللعب مع صديق أونلاين؟</summary><p>الغرف الخاصة واللعب المباشر بين لاعبين لم تُفتح بعد. سنعلن عنها بعد اكتمال المطابقة والتحقق من عضوية كل لاعب.</p></details>
-          <details class="faq-item"><summary>كيف أجد منافساً عشوائياً؟</summary><p>ميزة البحث العشوائي قيد التجهيز، وستوصلك بلاعب متاح لنفس اللعبة عند إطلاقها.</p></details>
+          <details class="faq-item"><summary>هل يمكنني اللعب مع صديق أونلاين؟</summary><p>اللعب المباشر بالشطرنج متاح حالياً. مزامنة الدومينو والطاولة قيد التجهيز.</p></details>
+          <details class="faq-item"><summary>كيف أجد منافساً عشوائياً؟</summary><p>يمكنك البحث عن منافس عشوائي للشطرنج الآن. الألعاب الأخرى ستضاف تباعاً.</p></details>
           <details class="faq-item"><summary>هل أحتاج إلى تحميل تطبيق؟</summary><p>لا، يعمل نادي ذكي من متصفح الهاتف أو الكمبيوتر دون تثبيت.</p></details>
           <details class="faq-item"><summary>هل اللعب مجاني؟</summary><p>نعم، الألعاب المتاحة حالياً مجانية ويمكنك اللعب مباشرة.</p></details>
         </div>
@@ -149,7 +149,7 @@
     <small class="chat-footnote">الرسائل مؤقتة — آخر 30 رسالة في الجلسة فقط.</small>
   </aside>
 
-  <div id="onlineModal" class="online-modal" hidden aria-hidden="true"><div class="online-modal-backdrop" data-online-close></div><section class="online-modal-card" role="dialog" aria-modal="true" aria-labelledby="onlineModalTitle"><button type="button" class="online-modal-close" data-online-close aria-label="إغلاق">×</button><span class="online-modal-kicker">THE ROYAL TABLE</span><h2 id="onlineModalTitle">اختر طاولتك</h2><p id="onlineModalDesc">حدد اللعبة التي ترغب في منافستها.</p><div class="online-game-choices"><button type="button" data-online-game="chess">♟ <b>الشطرنج</b></button><button type="button" data-online-game="domino">▥ <b>الدومينو</b></button><button type="button" data-online-game="backgammon">⚄ <b>الطاولة</b></button></div><div id="onlineModalStatus" class="online-modal-status" aria-live="polite">اختر لعبة للمتابعة.</div><div id="onlineModalActions" class="online-modal-actions" hidden><button type="button" id="onlineCancel" class="online-secondary">إلغاء الانتظار</button><button type="button" id="onlineShareInvite" class="online-primary" hidden>مشاركة الدعوة على واتساب</button><button type="button" id="onlineCopyInvite" class="online-secondary" hidden>نسخ الرابط</button></div></section></div>
+  <div id="onlineModal" class="online-modal" hidden aria-hidden="true"><div class="online-modal-backdrop" data-online-close></div><section class="online-modal-card" role="dialog" aria-modal="true" aria-labelledby="onlineModalTitle"><button type="button" class="online-modal-close" data-online-close aria-label="إغلاق">×</button><span class="online-modal-kicker">THE ROYAL TABLE</span><h2 id="onlineModalTitle">اختر طاولتك</h2><p id="onlineModalDesc">اختر لعبة متاحة للمنافسة المباشرة.</p><div class="online-game-choices"><button type="button" data-online-game="chess">♟ <b>الشطرنج</b></button><button type="button" data-online-game="domino" disabled title="مزامنة اللعب المباشر قيد التجهيز">▥ <b>الدومينو</b><small>قريباً</small></button><button type="button" data-online-game="backgammon" disabled title="مزامنة اللعب المباشر قيد التجهيز">⚄ <b>الطاولة</b><small>قريباً</small></button></div><div id="onlineModalStatus" class="online-modal-status" aria-live="polite">اختر لعبة للمتابعة.</div><div id="onlineModalActions" class="online-modal-actions" hidden><button type="button" id="onlineCancel" class="online-secondary">إلغاء الانتظار</button><button type="button" id="onlineShareInvite" class="online-primary" hidden>مشاركة الدعوة على واتساب</button><button type="button" id="onlineCopyInvite" class="online-secondary" hidden>نسخ الرابط</button></div></section></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
