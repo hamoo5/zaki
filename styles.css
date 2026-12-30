@@ -354,3 +354,7 @@ body{background:radial-gradient(ellipse at 50% -20%,#174537 0%,#091b16 48%,#0612
 .domino-snake-center-row,.domino-snake-row{gap:0!important}
 .domino-snake-branch .domino-snake-row+.domino-snake-row{margin-top:-9px}
 .domino-snake-row .domino-tile{box-shadow:0 2px 0 #b8aa8d,0 3px 5px #0003}
+
+#aiGameScreen.domino-match-active #chatLauncher[hidden]{display:none!important}
+#aiGameScreen.domino-match-active #chatLauncher:not([hidden]){display:flex!important}
+#chatLauncher[hidden]{display:none!important}
