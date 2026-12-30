@@ -9,62 +9,72 @@ function resolveAnchorIndex(tiles,anchorId){
 function traceVerticalBranch(items,side,config,startY,height){
  const {centerX,anchorHeight,tileW,tileH,verticalW,verticalH,pad}=config;
  const outward=side==="upper"?-1:1;
- let direction=side==="upper"?-1:1;
+ let direction=side==="upper"?-1:1,column=0;
  let last={x:centerX,y:startY,w:verticalW,h:anchorHeight,anchor:true,vertical:true,horizontal:false};
  const positions=[];
  for(const tile of items){
-  let x=last.x;
-  let y=last.y+direction*(last.h/2+verticalH/2);
-  const fits=y-verticalH/2>=pad-0.01&&y+verticalH/2<=height-pad+0.01;
+  const x=last.x;
+  const y=last.y+direction*(last.h/2+verticalH/2);
+  const innerEdge=side==="upper"?startY-anchorHeight/2:startY+anchorHeight/2;
+  const fits=direction<0?y-verticalH/2>= (side==="upper"?pad:innerEdge)-0.01:y+verticalH/2<= (side==="upper"?innerEdge:height-pad)+0.01;
   if(fits){
-   const p={tile,x,y,w:verticalW,h:verticalH,vertical:true,horizontal:false,direction};
+   const p={tile,x,y,w:verticalW,h:verticalH,vertical:true,horizontal:false,direction,column};
    positions.push(p);last=p;
+  }else if(column<2){
+   const p={tile,x:last.x+outward*(last.w/2+tileW/2),y:last.y,w:tileW,h:tileH,vertical:false,horizontal:true,direction:outward,column};
+   positions.push(p);last=p;direction*=-1;column++;
   }else{
-   const p={tile,x:last.x+outward*(last.w/2+tileW/2),y:last.y,w:tileW,h:tileH,vertical:false,horizontal:true,direction:outward};
-   positions.push(p);last=p;direction*=-1;
+   throw new Error("Portrait domino path capacity exceeded");
   }
  }
- return {positions,last,direction};
+ return {positions,last,direction,columns:column+1};
 }
 function calculateSnakeLayout(tiles,anchorId,availableWidth,visibleHeight){
  if(!tiles||!tiles.length)return {positions:[],height:MIN_HEIGHT,anchorIndex:-1,anchor:null,width:availableWidth||320,turns:0};
  const width=Math.max(250,Number(availableWidth)||320),mobile=width<=520;
- const verticalW=mobile?22:26,verticalH=mobile?36:42,tileW=mobile?30:36,tileH=mobile?22:26;
  const anchorIndex=resolveAnchorIndex(tiles,anchorId),anchorTile=tiles[anchorIndex];
- const anchorHeight=verticalH,centerX=width/2;
  const upperItems=tiles.slice(0,anchorIndex).reverse(),lowerItems=tiles.slice(anchorIndex+1);
- const maxBranch=Math.max(upperItems.length,lowerItems.length);
- const firstColumnCount=Math.ceil(maxBranch/2);
- const height=Math.max(MIN_HEIGHT,Math.ceil(anchorHeight+2*firstColumnCount*verticalH+2*PAD));
+ const maxBranch=Math.max(upperItems.length,lowerItems.length),perColumn=Math.max(1,Math.ceil(maxBranch/3));
+ const viewH=Math.max(260,Number(visibleHeight)||380);
+ let verticalH=Math.min(mobile?36:40,Math.floor((viewH/2-PAD)/(perColumn+0.5)));
+ verticalH=Math.max(16,verticalH);
+ let verticalW=Math.max(10,Math.round(verticalH*0.58)),tileW=verticalH,tileH=verticalW;
+ const fiveColumnsWidth=5*verticalW+4*(verticalW/2+tileW/2);
+ if(fiveColumnsWidth>width-2*PAD){
+  const scale=(width-2*PAD)/fiveColumnsWidth;
+  verticalH=Math.max(14,Math.floor(verticalH*scale));verticalW=Math.max(9,Math.round(verticalH*0.58));tileW=verticalH;tileH=verticalW;
+ }
+ const anchorHeight=verticalH,centerX=width/2;
+ const height=Math.max(viewH,Math.ceil(anchorHeight+2*perColumn*verticalH+2*PAD));
  const centerY=height/2;
  const config={centerX,anchorHeight,tileW,tileH,verticalW,verticalH,pad:PAD};
  const upper=traceVerticalBranch(upperItems,"upper",config,centerY,height);
  const lower=traceVerticalBranch(lowerItems,"lower",config,centerY,height);
- const positions=[{tile:anchorTile,x:centerX,y:centerY,w:verticalW,h:verticalH,vertical:true,horizontal:false,anchor:true}];
- positions.push(...upper.positions,...lower.positions);
+ const anchorPosition={tile:anchorTile,x:centerX,y:centerY,w:verticalW,h:verticalH,vertical:true,horizontal:false,anchor:true};
+ const positions=[anchorPosition,...upper.positions,...lower.positions];
  const upperEnd=upper.positions[upper.positions.length-1],lowerEnd=lower.positions[lower.positions.length-1];
  if(upperEnd)upperEnd.chainEnd="left",upperEnd.edgeLeft=upperEnd.horizontal?"left":(upperEnd.direction<0?"top":"bottom");
  if(lowerEnd)lowerEnd.chainEnd="right",lowerEnd.edgeRight=lowerEnd.horizontal?"right":(lowerEnd.direction>0?"bottom":"top");
- const anchorPosition=positions[0];
- if(!upperEnd)anchorPosition.chainEnd=anchorPosition.chainEnd?anchorPosition.chainEnd+" left":"left",anchorPosition.edgeLeft="top";
+ if(!upperEnd)anchorPosition.chainEnd="left",anchorPosition.edgeLeft="top";
  if(!lowerEnd)anchorPosition.chainEnd=anchorPosition.chainEnd?anchorPosition.chainEnd+" right":"right",anchorPosition.edgeRight="bottom";
- return {positions,height,anchorIndex,anchor:anchorTile,width,centerY,turns:positions.filter(p=>p.horizontal).length,upperEnd,lowerEnd};
+ return {positions,height,anchorIndex,anchor:anchorTile,width,centerY,turns:positions.filter(p=>p.horizontal).length,upperEnd,lowerEnd,verticalW,verticalH,tileW,tileH,columns:Math.max(upper.columns,lower.columns)};
 }
 function renderSnake(container,tiles,makeTile,anchorId){
  container.innerHTML="";
  if(!tiles||!tiles.length){const empty=document.createElement("span");empty.className="chain-empty";empty.textContent="ابدأ أول قطعة هنا";container.appendChild(empty);return;}
- const style=getComputedStyle(container),padX=(parseFloat(style.paddingLeft)||0)+(parseFloat(style.paddingRight)||0);
- const width=Math.max(250,(container.clientWidth||340)-padX);
- const result=calculateSnakeLayout(tiles,anchorId,width,container.clientHeight);
+ const style=getComputedStyle(container),padX=(parseFloat(style.paddingLeft)||0)+(parseFloat(style.paddingRight)||0),padY=(parseFloat(style.paddingTop)||0)+(parseFloat(style.paddingBottom)||0);
+ const width=Math.max(250,(container.clientWidth||340)-padX),visibleHeight=Math.max(260,(container.clientHeight||380)-padY);
+ const result=calculateSnakeLayout(tiles,anchorId,width,visibleHeight);
  const layout=document.createElement("div");layout.className="domino-snake-layout domino-portrait-layout";layout.style.position="relative";layout.style.width="100%";layout.style.height=result.height+"px";layout.style.minHeight=result.height+"px";layout.style.direction="ltr";
  result.positions.forEach(p=>{
   const node=makeTile(p.tile,!!p.vertical);node.dataset.tileId=String(p.tile.id);node.classList.add("domino-snake-piece");
-  node.style.position="absolute";node.style.left=p.x+"px";node.style.top=p.y+"px";node.style.transform="translate(-50%,-50%)";node.style.zIndex=p.anchor?"4":p.horizontal?"3":"2";
+  node.style.position="absolute";node.style.left=p.x+"px";node.style.top=p.y+"px";node.style.width=p.w+"px";node.style.height=p.h+"px";node.style.flexBasis=p.w+"px";node.style.transform="translate(-50%,-50%)";node.style.zIndex=p.anchor?"4":p.horizontal?"3":"2";
   if(p.anchor)node.classList.add("domino-snake-anchor");
   if(p.chainEnd){node.dataset.chainEnd=p.chainEnd;if(p.edgeLeft)node.dataset.chainEdgeLeft=p.edgeLeft;if(p.edgeRight)node.dataset.chainEdgeRight=p.edgeRight;}
   layout.appendChild(node);
  });
  container.appendChild(layout);
+ if(result.height>visibleHeight)container.scrollTop=Math.max(0,result.centerY-visibleHeight/2);else container.scrollTop=0;
 }
 function showGhostSlots(stage,layer,ends,onChoose){
  layer.innerHTML="";
