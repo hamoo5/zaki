@@ -378,7 +378,7 @@ body{background:radial-gradient(ellipse at 50% -20%,#174537 0%,#091b16 48%,#0612
  .domino-snake-piece.domino-vertical{width:29px!important;height:45px!important;flex-basis:29px!important}
 }
 
-/* Portrait domino cafe board: vertical lanes, independent upper/lower snakes. */
+/* Portrait domino cafe board: vertical snakes and a five-column-safe wooden frame. */
 #dominoPanel .domino-table-stage{width:100%;max-width:480px;margin:0 auto 9px}
 #dominoPanel .domino-chain{
  display:block!important;position:relative;width:100%;box-sizing:border-box;
@@ -390,18 +390,14 @@ body{background:radial-gradient(ellipse at 50% -20%,#174537 0%,#091b16 48%,#0612
 }
 #dominoPanel .domino-portrait-layout{position:relative;display:block;box-sizing:border-box;margin:0 auto;direction:ltr}
 #dominoPanel .domino-snake-piece{position:absolute!important;display:flex!important;flex:none!important;margin:0!important;padding:2px!important;box-sizing:border-box;max-width:none;transform:translate(-50%,-50%)!important}
-#dominoPanel .domino-snake-piece.domino-vertical{width:22px!important;height:36px!important;flex-basis:22px!important;flex-direction:column!important}
-#dominoPanel .domino-snake-piece.domino-horizontal{width:30px!important;height:22px!important;flex-basis:30px!important;flex-direction:row!important}
+#dominoPanel .domino-snake-piece.domino-vertical{flex-direction:column!important}
+#dominoPanel .domino-snake-piece.domino-horizontal{flex-direction:row!important}
 #dominoPanel .domino-snake-piece.domino-vertical>.domino-half{width:100%!important;height:50%!important;min-height:0}
 #dominoPanel .domino-snake-piece.domino-horizontal>.domino-half{width:50%!important;height:100%!important;min-height:0}
 #dominoPanel .domino-snake-piece.domino-vertical>i{width:82%!important;height:1px!important;flex:none}
 #dominoPanel .domino-snake-piece.domino-horizontal>i{width:1px!important;height:82%!important;flex:none}
-#dominoPanel .domino-snake-piece .domino-pip{width:3px!important;height:3px!important}
+#dominoPanel .domino-snake-piece .domino-pip{width:2.5px!important;height:2.5px!important}
 #dominoPanel .domino-snake-piece.domino-snake-anchor{outline:2px solid #ffe08a;outline-offset:2px;box-shadow:0 0 14px #f5d47799,0 2px 0 #b8aa8d!important;z-index:5!important}
-@media(min-width:521px){
- #dominoPanel .domino-snake-piece.domino-vertical{width:26px!important;height:42px!important;flex-basis:26px!important}
- #dominoPanel .domino-snake-piece.domino-horizontal{width:36px!important;height:26px!important;flex-basis:36px!important}
-}
 @media(max-height:720px){
  #dominoPanel .domino-chain{height:43dvh;min-height:260px;max-height:48dvh}
 }
