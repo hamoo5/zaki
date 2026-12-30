@@ -79,7 +79,8 @@ async function joinLive(info){
   info,
   send:async(event,payload)=>{if(!liveChannel)return false;const res=await liveChannel.send({type:"broadcast",event,payload:{...payload,sender:String(playerId)}});return res==="ok"||res?.status==="ok";},
   leave:async()=>{if(liveChannel)await sb.removeChannel(liveChannel);liveChannel=null;matchInfo=null;$("liveMatchBar").hidden=true;try{await sb.rpc("zaki_matchmaking_leave");}catch(e){console.warn("leave match:",e);}},
-  isActive:()=>!!liveChannel
+  isActive:()=>!!liveChannel,
+  opponent:()=>{if(!liveChannel||!matchInfo)return null;const entries=Object.values(liveChannel.presenceState()).flat();return entries.find(x=>String(x.slot)!==String(matchInfo.player_slot))||null;}
  };
 }
 function openGame(game){const tile=document.querySelector('[data-ai-game="'+game+'"]');if(tile)tile.click();}
