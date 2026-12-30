@@ -18,8 +18,7 @@ async function startQueue(game){
  queueChannel=sb.channel("zaki-queue-"+game,{config:{private:true,broadcast:{self:false},presence:{key:String(playerId)}}});
  queueChannel.on("presence",{event:"sync"},()=>{const count=Object.keys(queueChannel.presenceState()).length;if(count>=2)tryMatch();});
  queueChannel.on("broadcast",{event:"match-found"},({payload})=>{if(payload&&payload.match_id)activateMatch({...payload,player_slot:payload.player1===playerId?1:2});});
- queueChannel.subscribe(async s=>{if(s==="SUBSCRIBED"){await queueChannel.track({alias:alias(),game,joined_at:new Date().toISOString()});setStatus("أنت في قائمة انتظار "+gameNames[game]+".
-نبحث عن لاعب آخر…");const count=Object.keys(queueChannel.presenceState()).length;if(count>=2)tryMatch();}else if(s==="CHANNEL_ERROR"||s==="TIMED_OUT"){setStatus("تعذر الاتصال بطاولة الانتظار. حاول مرة أخرى.");}});
+ queueChannel.subscribe(async s=>{if(s==="SUBSCRIBED"){await queueChannel.track({alias:alias(),game,joined_at:new Date().toISOString()});setStatus("أنت في قائمة انتظار "+gameNames[game]+".\nنبحث عن لاعب آخر…");const count=Object.keys(queueChannel.presenceState()).length;if(count>=2)tryMatch();}else if(s==="CHANNEL_ERROR"||s==="TIMED_OUT"){setStatus("تعذر الاتصال بطاولة الانتظار. حاول مرة أخرى.");}});
 }
 async function tryMatch(){
  if(attempting||!queueChannel||!selectedGame)return;attempting=true;
@@ -35,8 +34,7 @@ async function createPrivateRoom(game){
  const {data,error}=await sb.rpc("zaki_room_create",{p_game:game});if(error)throw error;
  const row=resultRow(data);if(!row?.invite_code)throw new Error("لم يصل رمز الدعوة.");
  inviteUrl=new URL(location.href);inviteUrl.search="";inviteUrl.searchParams.set("room",row.invite_code);inviteUrl=inviteUrl.toString();
- setStatus("غرفتك جاهزة للعبة "+gameNames[game]+".
-أرسل الرابط لصديقك وانتظر انضمامه.");
+ setStatus("غرفتك جاهزة للعبة "+gameNames[game]+".\nأرسل الرابط لصديقك وانتظر انضمامه.");
  $("onlineShareInvite").hidden=false;$("onlineCopyInvite").hidden=false;
  $("onlineShareInvite").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent("تعال نلعب "+gameNames[game]+" في نادي ذكي 👑\n"+inviteUrl),"_blank","noopener");
  $("onlineCopyInvite").onclick=async()=>{try{await navigator.clipboard.writeText(inviteUrl);showToast("تم نسخ رابط الغرفة.");}catch{showToast("تعذر النسخ.");}};
