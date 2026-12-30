@@ -115,21 +115,28 @@
       </div>
       <div id="dominoPanel" class="ai-panel" hidden>
         <div class="ai-status" id="dominoStatus">دورك — اختر قطعة</div>
-        <div class="domino-match-score"><div><small>أنت</small><b id="dominoMatchHuman">0</b></div><span>الهدف 100</span><div><small>الكمبيوتر</small><b id="dominoMatchAI">0</b></div></div>
+        <div id="dominoMatchScore" class="domino-match-score"><div><small>أنت</small><b id="dominoMatchHuman">0</b></div><span>الهدف 100</span><div><small>الخصم</small><b id="dominoMatchAI">0</b></div></div>
         <div id="dominoPlayArea">
-        <div class="domino-score"><span>قطع الكمبيوتر: <b id="aiDominoCount">7</b></span><span>السحب: <b id="dominoBoneyardCount">14</b></span></div>
-        <div id="dominoChain" class="domino-chain"><span class="chain-empty">ابدأ أول قطعة هنا</span></div>
-        <div id="dominoEnds" class="domino-ends" hidden><button data-domino-end="left">الطرف الأيسر</button><button data-domino-end="right">الطرف الأيمن</button></div>
-        <div class="domino-hand-label">قطعك — اضغط على قطعة للعبها</div>
-        <div id="dominoHand" class="domino-hand"></div>
-        <div class="domino-pip-counts-label">إحصاء الأرقام على الطاولة</div>
-        <div id="dominoPipCounts" class="domino-pip-counts" aria-label="عدد القطع التي ظهر عليها كل رقم"></div>
-        <div class="domino-actions"><button id="dominoDrawButton" class="secondary-mini">اسحب قطعة</button><button id="dominoPassButton" class="secondary-mini">مرّر الدور</button></div>
-        <div class="ai-help" id="dominoHelp">ابدأ بوضع أي قطعة على الطاولة.</div>
+          <div class="domino-table-toolbar">
+            <span class="domino-bank-counter">🂠 البنك <b id="dominoBoneyardCount">14</b></span>
+            <button id="dominoStatsToggle" class="domino-stats-toggle" type="button" aria-expanded="false" aria-label="إظهار إحصاء الأرقام">▦</button>
+            <span id="aiDominoCount" hidden>7</span>
+          </div>
+          <div id="dominoPipStats" class="domino-pip-stats" hidden>
+            <div class="domino-pip-counts-label">إحصاء الأرقام على الطاولة</div>
+            <div id="dominoPipCounts" class="domino-pip-counts" aria-label="عدد القطع التي ظهر عليها كل رقم"></div>
+          </div>
+          <div class="domino-table-stage" id="dominoTableStage">
+            <div id="dominoChain" class="domino-chain"><span class="chain-empty">ابدأ أول قطعة هنا</span></div>
+            <div id="dominoEnds" class="domino-ghost-layer" hidden></div>
+          </div>
+          <div class="domino-hand-label">قطعك</div>
+          <div id="dominoHand" class="domino-hand"></div>
+          <div class="ai-help" id="dominoHelp">اضغط على قطعة مضيئة للعبها.</div>
         </div>
-        <div class="domino-reveal-wrap"><b>قطع الكمبيوتر المتبقية</b><div id="dominoAiReveal" class="domino-ai-reveal" hidden></div></div>
-        <div id="dominoRoundResult" class="domino-result-card" hidden><b id="dominoRoundWinner"></b><p id="dominoRoundDetail"></p><button id="dominoNextRound" class="primary-btn full-btn">الجولة التالية</button></div>
-        <div id="dominoMatchResult" class="domino-result-card domino-match-result" hidden><div class="domino-trophy">🏆</div><h2 id="dominoMatchTitle">انتصار!</h2><p id="dominoMatchDetail"></p><div class="domino-final-score"><div><small>أنت</small><b id="dominoFinalHuman">0</b></div><div><small>الكمبيوتر</small><b id="dominoFinalAI">0</b></div></div><strong id="dominoEarnedXp">+0 XP</strong><div class="domino-result-actions"><button id="dominoChallengeButton" class="challenge-share-btn full-btn">⚔️ اتحدّى صاحبك</button><button id="dominoPlayAgain" class="primary-btn">العب تاني</button><button id="dominoHomeButton" class="secondary-mini">الرجوع للرئيسية</button></div></div>
+        <div class="domino-reveal-wrap"><b>قطع الخصم المتبقية</b><div id="dominoAiReveal" class="domino-ai-reveal" hidden></div></div>
+        <div id="dominoRoundResult" class="domino-result-card domino-round-flash" hidden><b id="dominoRoundWinner"></b><p id="dominoRoundDetail"></p></div>
+        <div id="dominoMatchResult" class="domino-result-card domino-match-result" hidden><div class="domino-trophy">🏆</div><h2 id="dominoMatchTitle">انتصار!</h2><p id="dominoMatchDetail"></p><div class="domino-final-score"><div><small>أنت</small><b id="dominoFinalHuman">0</b></div><div><small>الخصم</small><b id="dominoFinalAI">0</b></div></div><strong id="dominoEarnedXp">+0 XP</strong><div class="domino-result-actions"><button id="dominoChallengeButton" class="challenge-share-btn full-btn">⚔️ اتحدّى صاحبك</button><button id="dominoPlayAgain" class="primary-btn">العب تاني</button><button id="dominoHomeButton" class="secondary-mini">الرجوع للرئيسية</button></div></div>
       </div>
     </section>
     <section id="resultScreen" class="screen result-screen">
@@ -154,6 +161,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
   <script src="app.js"></script>
+  <script src="domino-ui.js"></script>
   <script src="ai-games.js"></script>
   <script src="backgammon.js"></script>
   <script src="community.js"></script>
