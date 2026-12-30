@@ -59,10 +59,7 @@ renderStats();ensureCloud();
 if(incomingChallenge&&incomingChallenge.games.length){startSession(null,incomingChallenge.games.map(id=>gameTypes.find(g=>g.id===id)).filter(Boolean));showToast("تحدي من "+incomingChallenge.name+" — حاول تتجاوز "+incomingChallenge.score+" نقطة!");}
 
 
-// Online matchmaking and private rooms remain disabled until server-validated membership is ready.
-const onlineNotice=()=>showToast("اللعب المباشر قيد التجهيز — المباريات المتاحة الآن ضد الكمبيوتر.");
-document.getElementById("randomOpponentButton")?.addEventListener("click",onlineNotice);
-document.getElementById("createRoomButton")?.addEventListener("click",onlineNotice);
+// Live matchmaking handlers are registered by online.js after cloud initialization.
 
 // Accessible home tabs: switch sections without scrolling through the full page.
 (()=>{const tabs=[["tabBrain","panelBrain"],["tabBoards","panelBoards"],["tabChallenge","panelChallenge"]];tabs.forEach(([tid,pid])=>{const tab=document.getElementById(tid);tab?.addEventListener("click",()=>{tabs.forEach(([otherTid,otherPid])=>{const selected=otherTid===tid;const t=document.getElementById(otherTid),panel=document.getElementById(otherPid);t?.classList.toggle("active",selected);t?.setAttribute("aria-selected",String(selected));if(panel)panel.hidden=!selected;});});});})();
