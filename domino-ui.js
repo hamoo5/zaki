@@ -47,13 +47,14 @@ function calculateSnakeLayout(tiles,anchorId,availableWidth,visibleHeight){
   const scale=(width-2*PAD)/fiveColumnsWidth;
   verticalH=Math.max(14,Math.floor(verticalH*scale));verticalW=Math.max(9,Math.round(verticalH*0.58));tileW=verticalH;tileH=verticalW;
  }
- const anchorHeight=verticalH,centerX=width/2;
+ const anchorDouble=Number(anchorTile.a)===Number(anchorTile.b);
+ const anchorHeight=anchorDouble?tileH:verticalH,anchorWidth=anchorDouble?tileW:verticalW,centerX=width/2;
  const height=Math.max(viewH,Math.ceil(anchorHeight+2*perColumn*verticalH+2*PAD));
  const centerY=height/2;
  const config={centerX,anchorHeight,tileW,tileH,verticalW,verticalH,pad:PAD};
  const upper=traceVerticalBranch(upperItems,"upper",config,centerY,height);
  const lower=traceVerticalBranch(lowerItems,"lower",config,centerY,height);
- const anchorPosition={tile:anchorTile,x:centerX,y:centerY,w:verticalW,h:verticalH,vertical:true,horizontal:false,anchor:true};
+ const anchorPosition={tile:anchorTile,x:centerX,y:centerY,w:anchorWidth,h:anchorHeight,vertical:!anchorDouble,horizontal:anchorDouble,anchor:true,double:anchorDouble};
  const positions=[anchorPosition,...upper.positions,...lower.positions];
  const upperEnd=upper.positions[upper.positions.length-1],lowerEnd=lower.positions[lower.positions.length-1];
  if(upperEnd)upperEnd.chainEnd="left",upperEnd.edgeLeft=upperEnd.horizontal?"left":(upperEnd.direction<0?"top":"bottom");
