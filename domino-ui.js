@@ -35,6 +35,7 @@ function showGhostSlots(stage,layer,ends,onChoose){
   b.addEventListener("click",()=>onChoose(end));layer.appendChild(b);
  });
 }
+function resetStats(){const btn=$("dominoStatsToggle"),box=$("dominoPipStats");if(!btn||!box)return;box.hidden=true;btn.setAttribute("aria-expanded","false");btn.textContent="▦";btn.setAttribute("aria-label","إظهار إحصاء الأرقام");}
 function bindStats(){
  const btn=$("dominoStatsToggle"),box=$("dominoPipStats");
  if(!btn||!box||btn.dataset.bound)return;
@@ -42,5 +43,5 @@ function bindStats(){
  btn.addEventListener("click",()=>{box.hidden=!box.hidden;btn.setAttribute("aria-expanded",String(!box.hidden));btn.textContent=box.hidden?"▦":"×";});
 }
 document.addEventListener("DOMContentLoaded",bindStats);bindStats();
-window.ZakiDominoUI={renderSnake,showGhostSlots};
+window.ZakiDominoUI={renderSnake,showGhostSlots,resetStats};
 })();
