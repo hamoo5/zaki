@@ -76,7 +76,7 @@ async function joinLive(info){
  window.ZakiLiveRoom={
   info,
   send:async(event,payload)=>{if(!liveChannel)return false;const res=await liveChannel.send({type:"broadcast",event,payload:{...payload,sender:String(playerId)}});return res==="ok"||res?.status==="ok";},
-  leave:async()=>{if(liveChannel)await sb.removeChannel(liveChannel);liveChannel=null;matchInfo=null;$("liveMatchBar").hidden=true;},
+  leave:async()=>{if(liveChannel)await sb.removeChannel(liveChannel);liveChannel=null;matchInfo=null;$("liveMatchBar").hidden=true;try{await sb.rpc("zaki_matchmaking_leave");}catch(e){console.warn("leave match:",e);}},
   isActive:()=>!!liveChannel
  };
 }
@@ -87,8 +87,9 @@ document.querySelectorAll("[data-online-game]").forEach(b=>b.addEventListener("c
  catch(e){console.error(e);setStatus("تعذر بدء العملية: "+(e.message||"خطأ غير متوقع"));}
 }));
 $("onlineCancel")?.addEventListener("click",async()=>{
- if(queueChannel){await sb.removeChannel(queueChannel);queueChannel=null;await sb.rpc("zaki_matchmaking_leave");}
- if(liveChannel&&matchInfo?.status==="waiting"){await sb.removeChannel(liveChannel);liveChannel=null;$("liveMatchBar").hidden=true;}
+ if(queueChannel){await sb.removeChannel(queueChannel);queueChannel=null;}
+ if(liveChannel){await sb.removeChannel(liveChannel);liveChannel=null;$("liveMatchBar").hidden=true;}
+ await sb.rpc("zaki_matchmaking_leave");
  closeModal();showToast("تم إيقاف الانتظار.");
 });
 $("liveChatForm")?.addEventListener("submit",async e=>{
