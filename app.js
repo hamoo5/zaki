@@ -61,3 +61,6 @@ if(incomingChallenge&&incomingChallenge.games.length){startSession(null,incoming
 
 // Random matchmaking preview until the secure matchmaking queue is implemented.
 document.getElementById("randomOpponentButton")?.addEventListener("click",()=>{showToast("البحث العشوائي عن منافس قيد التجهيز. تقدر تتواصل مع اللاعبين من كافيه اللاعبين حاليًا.");document.getElementById("chatLauncher")?.click();});
+
+// Accessible home tabs: switch sections without scrolling through the full page.
+(()=>{const tabs=[["tabBrain","panelBrain"],["tabBoards","panelBoards"],["tabChallenge","panelChallenge"]];tabs.forEach(([tid,pid])=>{const tab=document.getElementById(tid);tab?.addEventListener("click",()=>{tabs.forEach(([otherTid,otherPid])=>{const selected=otherTid===tid;const t=document.getElementById(otherTid),panel=document.getElementById(otherPid);t?.classList.toggle("active",selected);t?.setAttribute("aria-selected",String(selected));if(panel)panel.hidden=!selected;});});});})();
