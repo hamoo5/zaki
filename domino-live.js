@@ -91,6 +91,7 @@ function receive(p){
 }
 const oldHandler=window.onZakiLiveAction;
 window.onZakiLiveAction=function(p){if(p?.kind==="domino-state"||p?.kind==="domino-reaction"){if(activeGame())receive(p);return;}if(typeof oldHandler==="function")oldHandler(p);};
+window.onZakiPresenceUpdate=()=>{if(activeGame())updateOpponent();};
 function activeGame(){return document.getElementById("dominoPanel")&&!$("dominoPanel").hidden&&live();}
 window.startLiveDomino=start;
 document.addEventListener("click",e=>{if(!live()||!activeGame())return;const b=e.target.closest("#dominoPlayAgain");if(!b)return;e.preventDefault();e.stopImmediatePropagation();selected=null;applyAction("rematch");},true);
