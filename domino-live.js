@@ -82,7 +82,7 @@ function receive(p){
  if(!p)return;
  if(p.kind==="domino-reaction"){const bubble=$("dominoReactionBubble");if(bubble){bubble.textContent=p.reaction||"👏";bubble.hidden=false;clearTimeout(bubble._hide);bubble._hide=setTimeout(()=>bubble.hidden=true,2300);}return}
  if(p.kind!=="domino-state"||!p.state||!state)return;
- const own=state.hand;state={...state,...p.state,hand:own,player_slot:slot(),hand_count:p.state.opponent_hand_count};
+ const own=state.hand;if(p.state.event==="place"||p.state.event==="draw")clickSound();state={...state,...p.state,hand:own,player_slot:slot(),hand_count:p.state.opponent_hand_count};
  if(state.status==="round_over"||state.status==="finished"){$("dominoRoundResult").hidden=false}
  paint();timeoutKey="";if(p.state.event==="next_round"||p.state.event==="rematch")start();
 }
