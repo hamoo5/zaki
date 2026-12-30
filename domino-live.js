@@ -40,7 +40,7 @@ function paint(){
  $("dominoMatchAI").textContent=state.scores?.[String(slot()===1?2:1)]??0;
  $("dominoBoneyardCount").textContent=state.pile_count??0;
  const scoreLabels=$("dominoMatchScore").querySelectorAll("small");if(scoreLabels[1])scoreLabels[1].textContent="المنافس";
- window.ZakiDominoUI?.renderSnake($("dominoChain"),state.chain||[],(t,vertical=false)=>{const b=tileEl(t,vertical||t.a===t.b);if(t.id===state.last_move_tile_id)b.classList.add("ai-last-played");return b;},state.opening_tile_id);
+ window.ZakiDominoUI?.renderSnake($("dominoChain"),state.chain||[],(t,vertical=false)=>{const b=tileEl(t,vertical);if(t.id===state.last_move_tile_id)b.classList.add("ai-last-played");return b;},state.opening_tile_id);
  const hand=$("dominoHand");hand.innerHTML="";const opening=openingTile();(state.hand||[]).forEach(t=>{const openingRequired=state.round_no===1&&!state.chain.length;const playable=ownTurn()&&(!openingRequired||!opening||t.id===opening.id)&&Object.values(endsFor(t)).some(Boolean);const b=tileEl(t,true);b.disabled=!playable;b.classList.toggle("domino-playable",playable);b.classList.toggle("unplayable",!playable);b.addEventListener("click",()=>chooseTile(t));hand.appendChild(b);});
  renderPips();showReveal();
  const layer=$("dominoEnds");if(selected){const e=endsFor(selected);window.ZakiDominoUI?.showGhostSlots($("dominoTableStage"),layer,e,end=>applyAction("place",selected.id,end));}else{layer.hidden=true;layer.innerHTML="";}
