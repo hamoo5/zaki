@@ -216,3 +216,5 @@ body{background:radial-gradient(ellipse at 50% -20%,#174537 0%,#091b16 48%,#0612
 .live-chat-message{align-self:flex-start;max-width:88%;padding:6px 9px;border-radius:9px;background:#ffffff0b;color:#e9eadf;font-size:10px;overflow-wrap:anywhere}
 .live-chat-message.own{align-self:flex-end;background:#d2b46a22;color:#f3e4b5}
 .live-chat-form{display:flex;gap:6px}.live-chat-form input{flex:1;min-width:0;padding:9px 11px;border:1px solid #d2b46a44;border-radius:9px;background:#06140f;color:#f4ecd7;font:11px Cairo,sans-serif}.live-chat-form button{padding:0 14px;border:0;border-radius:9px;background:#d5b66e;color:#17241a;font:800 10px Cairo,sans-serif}
+
+.online-game-choices button:disabled{opacity:.38;filter:grayscale(.7);cursor:not-allowed}.online-game-choices button small{font-size:9px;color:#b6a67d}
