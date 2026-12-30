@@ -11,6 +11,7 @@ function traceVerticalBranch(items,side,config,startY,height){
  const outward=side==="upper"?-1:1;
  let direction=side==="upper"?-1:1,column=0;
  let last={x:centerX,y:startY,w:verticalW,h:anchorHeight,anchor:true,vertical:true,horizontal:false};
+ let nextLaneShift=0;
  const positions=[];
  for(const tile of items){
   const isDouble=Number(tile.a)===Number(tile.b);
@@ -20,12 +21,14 @@ function traceVerticalBranch(items,side,config,startY,height){
   const innerEdge=side==="upper"?startY-anchorHeight/2:startY+anchorHeight/2;
   const fits=direction<0?y-pieceH/2>=(side==="upper"?pad:innerEdge)-0.01:y+pieceH/2<=(side==="upper"?innerEdge:height-pad)+0.01;
   if(fits){
-   const p={tile,x:last.x,y,w:pieceW,h:pieceH,vertical:!isDouble,horizontal:isDouble,direction,column,double:isDouble};
-   positions.push(p);last=p;
+   const p={tile,x:last.x+nextLaneShift,y,w:pieceW,h:pieceH,vertical:!isDouble,horizontal:isDouble,direction,column,double:isDouble};
+   positions.push(p);last=p;nextLaneShift=0;
   }else if(column<2){
    // The turning tile is always horizontal; the next lane is placed farther outward.
    const p={tile,x:last.x+outward*(last.w/2+tileW/2),y:last.y,w:tileW,h:tileH,vertical:false,horizontal:true,direction:outward,column,corner:true,double:Number(tile.a)===Number(tile.b)};
    positions.push(p);last=p;direction*=-1;column++;
+   // Offset the next parallel lane so wide horizontal doubles in neighboring lanes cannot overlap.
+   nextLaneShift=outward*Math.max(0,(tileW-verticalW)/2);
   }else{
    throw new Error("Portrait domino path capacity exceeded");
   }
