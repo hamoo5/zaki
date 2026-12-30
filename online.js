@@ -98,6 +98,6 @@ $("liveChatForm")?.addEventListener("submit",async e=>{
  const ok=await window.ZakiLiveRoom.send("match-chat",{alias:alias(),text:text.slice(0,120),at:now});if(ok){addLiveMessage(alias(),text,true);input.value="";}else showToast("تعذر إرسال الرسالة.");
 });
 $("liveMatchLeave")?.addEventListener("click",async()=>{if(window.ZakiLiveRoom)await window.ZakiLiveRoom.leave();showToast("غادرت المباراة.");document.querySelector(".ai-game-screen").classList.remove("active");$("homeScreen").classList.add("active");});
-const params=new URLSearchParams(location.search);const invite=params.get("room");if(invite&&/^[A-F0-9]{10}$/i.test(invite)){setTimeout(()=>joinInvite(invite),350);}
+const params=new URLSearchParams(location.search);const invite=params.get("room");if(invite&&/^[A-F0-9]{16}$/i.test(invite)){setTimeout(()=>joinInvite(invite),350);}
 window.addEventListener("beforeunload",()=>{if(queueChannel)sb.removeChannel(queueChannel);if(liveChannel)sb.removeChannel(liveChannel);});
 })();
