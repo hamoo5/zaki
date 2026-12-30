@@ -358,3 +358,14 @@ body{background:radial-gradient(ellipse at 50% -20%,#174537 0%,#091b16 48%,#0612
 #aiGameScreen.domino-match-active #chatLauncher[hidden]{display:none!important}
 #aiGameScreen.domino-match-active #chatLauncher:not([hidden]){display:flex!important}
 #chatLauncher[hidden]{display:none!important}
+
+/* Coordinate-based domino board: each side follows its own continuous snake path. */
+.domino-chain{display:block!important;overflow:auto!important;max-height:clamp(220px,42vh,390px);scrollbar-width:thin}
+.domino-snake-layout{display:block!important;position:relative;width:100%;min-height:220px;direction:ltr;box-sizing:border-box}
+.domino-snake-piece{position:absolute!important;flex:none!important;margin:0!important;box-sizing:border-box;max-width:none}
+.domino-snake-anchor{outline:2px solid #f7d779;outline-offset:2px;box-shadow:0 0 15px #f5d47799!important;z-index:3!important}
+.domino-snake-piece.domino-vertical{z-index:2}
+@media(max-width:420px){
+ .domino-snake-piece.domino-horizontal{width:45px;height:28px}
+ .domino-snake-piece.domino-vertical{width:29px;height:45px}
+}
