@@ -7,26 +7,27 @@ function resolveAnchorIndex(tiles,anchorId){
  return index;
 }
 function traceBranch(items,side,config,startY){
- const {width,centerX,anchorWidth,tileW,verticalW,verticalH,pad}=config;
+ const {width,centerX,anchorWidth,anchorHeight,tileW,tileH,verticalW,verticalH,pad}=config;
  const dirStart=side==="right"?1:-1;
- const minX=side==="right"?centerX+anchorWidth/2+verticalW/2:pad+verticalW/2;
- const maxX=side==="right"?width-pad-verticalW/2:centerX-anchorWidth/2-verticalW/2;
- let dir=dirStart,endpointX=centerX+dir*anchorWidth/2,endpointY=startY,rowIndex=0,turns=0;
+ const minCenter=side==="right"?centerX+anchorWidth/2+tileW/2:pad+tileW/2;
+ const maxCenter=side==="right"?width-pad-tileW/2:centerX-anchorWidth/2-tileW/2;
+ let dir=dirStart,rowIndex=0,turns=0;
+ let last={x:centerX,y:startY,w:anchorWidth,h:anchorHeight,anchor:true,vertical:false};
  const positions=[];
  for(const tile of items){
-  const nextX=endpointX+dir*tileW;
-  if(nextX>=minX-0.01&&nextX<=maxX+0.01){
-   positions.push({tile,x:endpointX+dir*tileW/2,y:endpointY,vertical:false,rowIndex,flip:rowIndex%2===1});
-   endpointX=nextX;
+  let candidate;
+  if(last.anchor)candidate={x:last.x+dir*(last.w/2+tileW/2),y:last.y};
+  else if(last.vertical)candidate={x:last.x,y:last.y+last.h/2+tileH/2};
+  else candidate={x:last.x+dir*tileW,y:last.y};
+  if(candidate.x>=minCenter-0.01&&candidate.x<=maxCenter+0.01){
+   const p={tile,x:candidate.x,y:candidate.y,w:tileW,h:tileH,vertical:false,rowIndex,flip:rowIndex%2===1};
+   positions.push(p);last=p;
   }else{
-   positions.push({tile,x:endpointX,y:endpointY+verticalH/2,vertical:true,rowIndex,flip:side==="left"});
-   endpointY+=verticalH;
-   dir*=-1;
-   rowIndex++;
-   turns++;
+   const p={tile,x:last.x,y:last.y+last.h/2+verticalH/2,w:verticalW,h:verticalH,vertical:true,rowIndex,flip:side==="left"};
+   positions.push(p);last=p;dir*=-1;rowIndex++;turns++;
   }
  }
- return {positions,turns,endpointX,endpointY};
+ return {positions,turns};
 }
 function calculateSnakeLayout(tiles,anchorId,availableWidth){
  if(!tiles||!tiles.length)return {positions:[],height:MIN_HEIGHT,anchorIndex:-1,anchor:null,turns:0,width:availableWidth||340};
@@ -34,14 +35,14 @@ function calculateSnakeLayout(tiles,anchorId,availableWidth){
  const tileW=mobile?45:TILE_W,tileH=mobile?28:TILE_H,verticalW=mobile?29:VERT_W,verticalH=mobile?45:VERT_H;
  const anchorIndex=resolveAnchorIndex(tiles,anchorId),anchorTile=tiles[anchorIndex],anchorVertical=anchorTile.a===anchorTile.b;
  const anchorWidth=anchorVertical?verticalW:tileW,anchorHeight=anchorVertical?verticalH:tileH,centerX=width/2;
- const config={width,centerX,anchorWidth,tileW,verticalW,verticalH,pad:PAD};
+ const config={width,centerX,anchorWidth,anchorHeight,tileW,tileH,verticalW,verticalH,pad:PAD};
  const leftItems=tiles.slice(0,anchorIndex).reverse(),rightItems=tiles.slice(anchorIndex+1);
  const left=traceBranch(leftItems,"left",config,0),right=traceBranch(rightItems,"right",config,0);
  const turns=Math.max(left.turns,right.turns);
- const height=Math.max(MIN_HEIGHT,Math.ceil(2*turns*verticalH+Math.max(anchorHeight,tileH)+2*PAD));
+ const height=Math.max(MIN_HEIGHT,Math.ceil(2*turns*(tileH+verticalH)+Math.max(anchorHeight,tileH)+2*PAD));
  const anchorY=height/2;
  const leftPlaced=traceBranch(leftItems,"left",config,anchorY),rightPlaced=traceBranch(rightItems,"right",config,anchorY);
- const positions=[{tile:anchorTile,x:centerX,y:anchorY,vertical:anchorVertical,anchor:true,flip:false},...leftPlaced.positions,...rightPlaced.positions];
+ const positions=[{tile:anchorTile,x:centerX,y:anchorY,w:anchorWidth,h:anchorHeight,vertical:anchorVertical,anchor:true,flip:false},...leftPlaced.positions,...rightPlaced.positions];
  return {positions,height,anchorIndex,anchor:anchorTile,turns,width};
 }
 function renderSnake(container,tiles,makeTile,anchorId){
