@@ -52,11 +52,22 @@ function calculateSnakeLayout(tiles,anchorId,availableWidth,visibleHeight){
  }
  const anchorDouble=Number(anchorTile.a)===Number(anchorTile.b);
  const anchorHeight=anchorDouble?tileH:verticalH,anchorWidth=anchorDouble?tileW:verticalW,centerX=width/2;
- const height=Math.max(viewH,Math.ceil(anchorHeight+2*perColumn*verticalH+2*PAD));
- const centerY=height/2;
+ let height=Math.max(viewH,Math.ceil(anchorHeight+2*perColumn*verticalH+2*PAD));
+ let centerY,upper,lower;
  const config={centerX,anchorHeight,tileW,tileH,verticalW,verticalH,pad:PAD};
- const upper=traceVerticalBranch(upperItems,"upper",config,centerY,height);
- const lower=traceVerticalBranch(lowerItems,"lower",config,centerY,height);
+ // Wide doubles can use more vertical room at a lane end; grow the scrollable board
+ // rather than squeezing or crossing the parallel lanes when a branch needs it.
+ for(let attempt=0;attempt<8;attempt++){
+  centerY=height/2;
+  try{
+   upper=traceVerticalBranch(upperItems,"upper",config,centerY,height);
+   lower=traceVerticalBranch(lowerItems,"lower",config,centerY,height);
+   break;
+  }catch(error){
+   if(!String(error&&error.message||error).includes("capacity")||attempt===7)throw error;
+   height=Math.ceil(height*1.25+verticalH);
+  }
+ }
  const anchorPosition={tile:anchorTile,x:centerX,y:centerY,w:anchorWidth,h:anchorHeight,vertical:!anchorDouble,horizontal:anchorDouble,anchor:true,double:anchorDouble};
  const positions=[anchorPosition,...upper.positions,...lower.positions];
  const upperEnd=upper.positions[upper.positions.length-1],lowerEnd=lower.positions[lower.positions.length-1];
