@@ -58,3 +58,6 @@ document.querySelectorAll("[data-game]").forEach(button=>button.addEventListener
 renderStats();ensureCloud();
 if(incomingChallenge&&incomingChallenge.games.length){startSession(null,incomingChallenge.games.map(id=>gameTypes.find(g=>g.id===id)).filter(Boolean));showToast("تحدي من "+incomingChallenge.name+" — حاول تتجاوز "+incomingChallenge.score+" نقطة!");}
 
+
+// Random matchmaking preview until the secure matchmaking queue is implemented.
+document.getElementById("randomOpponentButton")?.addEventListener("click",()=>{showToast("البحث العشوائي عن منافس قيد التجهيز. تقدر تتواصل مع اللاعبين من كافيه اللاعبين حاليًا.");document.getElementById("chatLauncher")?.click();});
