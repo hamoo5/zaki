@@ -19,7 +19,7 @@ function traceBranch(items,side,config,startY){
    positions.push({tile,x:endpointX+dir*tileW/2,y:endpointY,vertical:false,rowIndex,flip:rowIndex%2===1});
    endpointX=nextX;
   }else{
-   positions.push({tile,x:endpointX,y:endpointY+verticalH/2,vertical:true,rowIndex,flip:(side==="left")!==(rowIndex%2===1)});
+   positions.push({tile,x:endpointX,y:endpointY+verticalH/2,vertical:true,rowIndex,flip:side==="left"});
    endpointY+=verticalH;
    dir*=-1;
    rowIndex++;
