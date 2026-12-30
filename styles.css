@@ -285,3 +285,33 @@ body{background:radial-gradient(ellipse at 50% -20%,#174537 0%,#091b16 48%,#0612
 
 .domino-round-flash{position:fixed;left:50%;top:50%;z-index:600;width:min(88vw,390px);margin:0;transform:translate(-50%,-50%);box-shadow:0 24px 90px #000b,0 0 0 1px #f4d47755}
 .domino-round-flash:before{content:"";position:fixed;inset:-100vh -100vw;z-index:-1;background:#020906b8;backdrop-filter:blur(4px)}
+
+/* Final Domino refinements */
+.domino-match-result[hidden]{display:none!important}
+#dominoPanel .domino-match-result{
+ position:fixed;z-index:1200;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:min(92vw,440px);max-height:86dvh;overflow:auto;margin:0;
+ box-shadow:0 0 0 100vmax #020806d9,0 24px 80px #000c;
+ overscroll-behavior:contain;
+}
+.domino-match-chat-toggle{width:34px;height:34px;flex:none;border:1px solid #d7ba70aa;border-radius:10px;background:#d5b66e20;color:#ffe3a0;font-size:17px}
+.domino-opponent-chat-bubble{display:block;max-width:min(58vw,230px);margin-top:4px;padding:4px 8px;border-radius:10px 10px 10px 3px;background:#f0d58b;color:#17251b;font-size:10px;font-weight:800;overflow-wrap:anywhere}
+.domino-opponent-chat-bubble[hidden]{display:none}
+.domino-match-chat-box{margin:-3px 0 10px;padding:9px;border:1px solid #d5b66b66;border-radius:13px;background:linear-gradient(145deg,#102a20,#081811);box-shadow:0 6px 18px #0004}
+.domino-match-chat-box[hidden]{display:none!important}
+.domino-match-chat-messages{display:flex;flex-direction:column;gap:5px;max-height:105px;overflow:auto;margin-bottom:7px}
+.domino-match-chat-message{display:flex;align-items:flex-start;gap:7px;max-width:94%;padding:5px 8px;border-radius:10px;background:#ffffff0c;color:#f3ead3;font-size:10px;overflow-wrap:anywhere}
+.domino-match-chat-message.own{align-self:flex-end;background:#d5b66e20}
+.domino-match-chat-message b{flex:none;color:#e8ca7a}
+.domino-chat-quick{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+.domino-chat-quick button{min-height:30px;padding:3px 8px;border:1px solid #d5b66b55;border-radius:9px;background:#ffffff0a;color:#f4e4bf;font:700 10px Cairo,sans-serif}
+.domino-match-chat-form{display:flex;gap:6px}
+.domino-match-chat-form input{flex:1;min-width:0;padding:8px 10px;border:1px solid #d5b66b55;border-radius:9px;background:#06140f;color:#f4ecd7;font:11px Cairo,sans-serif}
+.domino-match-chat-form button{padding:0 13px;border:0;border-radius:9px;background:#d5b66e;color:#17241a;font:800 10px Cairo,sans-serif}
+#aiGameScreen.domino-match-active .live-chat-messages,
+#aiGameScreen.domino-match-active .live-chat-form{display:none!important}
+#aiGameScreen.domino-match-active .live-match-bar{padding:9px 12px;margin-bottom:8px}
+@media(max-width:420px){
+ #dominoPanel .domino-match-result{width:min(94vw,420px);max-height:88dvh;padding:17px}
+ .domino-match-chat-box{padding:7px}
+}
