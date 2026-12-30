@@ -349,3 +349,8 @@ body{background:radial-gradient(ellipse at 50% -20%,#174537 0%,#091b16 48%,#0612
  .domino-snake-row .domino-tile.domino-vertical{flex-basis:29px;width:29px;height:45px}
  .domino-snake-center-row .domino-pip,.domino-snake-row .domino-pip{width:3.5px;height:3.5px}
 }
+
+/* Domino connectors touch their matching ends without visible spacing. */
+.domino-snake-center-row,.domino-snake-row{gap:0!important}
+.domino-snake-branch .domino-snake-row+.domino-snake-row{margin-top:-9px}
+.domino-snake-row .domino-tile{box-shadow:0 2px 0 #b8aa8d,0 3px 5px #0003}
