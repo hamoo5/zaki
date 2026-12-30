@@ -84,7 +84,7 @@ async function joinLive(info){
 }
 function openGame(game){const tile=document.querySelector('[data-ai-game="'+game+'"]');if(tile)tile.click();}
 document.querySelectorAll("[data-online-game]").forEach(b=>b.addEventListener("click",async()=>{
- const game=b.dataset.onlineGame;if(game!=="chess"){setStatus("اللعب المباشر لهذه اللعبة لم يكتمل بعد. المتاح حالياً هو الشطرنج.");return;}selectedGame=game;document.querySelectorAll("[data-online-game]").forEach(x=>x.classList.toggle("selected",x===b));
+ const game=b.dataset.onlineGame;if(!["chess","domino"].includes(game)){setStatus("اللعب المباشر لهذه اللعبة لم يكتمل بعد.");return;}selectedGame=game;document.querySelectorAll("[data-online-game]").forEach(x=>x.classList.toggle("selected",x===b));
  try{if(mode==="random")await startQueue(game);else await createPrivateRoom(game);}
  catch(e){console.error(e);setStatus("تعذر بدء العملية: "+(e.message||"خطأ غير متوقع"));}
 }));
