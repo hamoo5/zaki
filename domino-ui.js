@@ -28,7 +28,7 @@ function traceVerticalBranch(items,side,config,startY,height){
    const p={tile,x:last.x+outward*(last.w/2+tileW/2),y:last.y,w:tileW,h:tileH,vertical:false,horizontal:true,direction:outward,column,corner:true,double:Number(tile.a)===Number(tile.b)};
    positions.push(p);last=p;direction*=-1;column++;
    // Offset the next parallel lane so wide horizontal doubles in neighboring lanes cannot overlap.
-   nextLaneShift=outward*Math.max(0,(tileW-verticalW)/2);
+   nextLaneShift=outward*(Math.max(0,(tileW-verticalW)/2)+2);
   }else{
    throw new Error("Portrait domino path capacity exceeded");
   }
