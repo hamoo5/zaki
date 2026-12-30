@@ -13,7 +13,7 @@ function traceVerticalBranch(items,side,config,startY,height){
  let last={x:centerX,y:startY,w:verticalW,h:anchorHeight,anchor:true,vertical:true,horizontal:false};
  const positions=[];
  for(const tile of items){
-  let x=last.horizontal?last.x+outward*(last.w/2+verticalW/2):last.x;
+  let x=last.x;
   let y=last.y+direction*(last.h/2+verticalH/2);
   const fits=y-verticalH/2>=pad-0.01&&y+verticalH/2<=height-pad+0.01;
   if(fits){
@@ -43,8 +43,8 @@ function calculateSnakeLayout(tiles,anchorId,availableWidth,visibleHeight){
  const positions=[{tile:anchorTile,x:centerX,y:centerY,w:verticalW,h:verticalH,vertical:true,horizontal:false,anchor:true}];
  positions.push(...upper.positions,...lower.positions);
  const upperEnd=upper.positions[upper.positions.length-1],lowerEnd=lower.positions[lower.positions.length-1];
- if(upperEnd)upperEnd.chainEnd="left",upperEnd.edge=upperEnd.vertical?(upperEnd.direction<0?"top":"bottom"):(upperEnd.direction<0?"top":"bottom");
- if(lowerEnd)lowerEnd.chainEnd="right",lowerEnd.edge=lowerEnd.vertical?(lowerEnd.direction>0?"bottom":"top"):(lowerEnd.direction>0?"bottom":"top");
+ if(upperEnd)upperEnd.chainEnd="left",upperEnd.edge=upperEnd.horizontal?"left":(upperEnd.direction<0?"top":"bottom");
+ if(lowerEnd)lowerEnd.chainEnd="right",lowerEnd.edge=lowerEnd.horizontal?"right":(lowerEnd.direction>0?"bottom":"top");
  return {positions,height,anchorIndex,anchor:anchorTile,width,centerY,turns:positions.filter(p=>p.horizontal).length,upperEnd,lowerEnd};
 }
 function renderSnake(container,tiles,makeTile,anchorId){
