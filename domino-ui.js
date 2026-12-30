@@ -1,38 +1,61 @@
 (()=>{"use strict";
 const $=id=>document.getElementById(id);
+const TILE_W=50,TILE_H=30,VERT_W=32,VERT_H=50,PAD=8,MIN_HEIGHT=220;
+function resolveAnchorIndex(tiles,anchorId){
+ let index=tiles.findIndex(t=>String(t.id)===String(anchorId));
+ if(index<0){const doubles=tiles.map((t,i)=>({t,i})).filter(x=>x.t.a===x.t.b).sort((x,y)=>y.t.a-x.t.a);index=doubles.length?doubles[0].i:Math.floor((tiles.length-1)/2);}
+ return index;
+}
+function traceBranch(items,side,config,startY){
+ const {width,centerX,anchorWidth,tileW,verticalW,verticalH,pad}=config;
+ const dirStart=side==="right"?1:-1;
+ const minX=side==="right"?centerX+anchorWidth/2+verticalW/2:pad+verticalW/2;
+ const maxX=side==="right"?width-pad-verticalW/2:centerX-anchorWidth/2-verticalW/2;
+ let dir=dirStart,endpointX=centerX+dir*anchorWidth/2,endpointY=startY,rowIndex=0,turns=0;
+ const positions=[];
+ for(const tile of items){
+  const nextX=endpointX+dir*tileW;
+  if(nextX>=minX-0.01&&nextX<=maxX+0.01){
+   positions.push({tile,x:endpointX+dir*tileW/2,y:endpointY,vertical:false,rowIndex,flip:(side==="left")!==(rowIndex%2===1)});
+   endpointX=nextX;
+  }else{
+   positions.push({tile,x:endpointX,y:endpointY+verticalH/2,vertical:true,rowIndex,flip:(side==="left")!==(rowIndex%2===1)});
+   endpointY+=verticalH;
+   dir*=-1;
+   rowIndex++;
+   turns++;
+  }
+ }
+ return {positions,turns,endpointX,endpointY};
+}
+function calculateSnakeLayout(tiles,anchorId,availableWidth){
+ if(!tiles||!tiles.length)return {positions:[],height:MIN_HEIGHT,anchorIndex:-1,anchor:null,turns:0,width:availableWidth||340};
+ const width=Math.max(280,Number(availableWidth)||340),mobile=width<=420;
+ const tileW=mobile?45:TILE_W,tileH=mobile?28:TILE_H,verticalW=mobile?29:VERT_W,verticalH=mobile?45:VERT_H;
+ const anchorIndex=resolveAnchorIndex(tiles,anchorId),anchorTile=tiles[anchorIndex],anchorVertical=anchorTile.a===anchorTile.b;
+ const anchorWidth=anchorVertical?verticalW:tileW,anchorHeight=anchorVertical?verticalH:tileH,centerX=width/2;
+ const config={width,centerX,anchorWidth,tileW,verticalW,verticalH,pad:PAD};
+ const leftItems=tiles.slice(0,anchorIndex).reverse(),rightItems=tiles.slice(anchorIndex+1);
+ const left=traceBranch(leftItems,"left",config,0),right=traceBranch(rightItems,"right",config,0);
+ const turns=Math.max(left.turns,right.turns);
+ const height=Math.max(MIN_HEIGHT,Math.ceil(2*turns*verticalH+Math.max(anchorHeight,tileH)+2*PAD));
+ const anchorY=height/2;
+ const leftPlaced=traceBranch(leftItems,"left",config,anchorY),rightPlaced=traceBranch(rightItems,"right",config,anchorY);
+ const positions=[{tile:anchorTile,x:centerX,y:anchorY,vertical:anchorVertical,anchor:true,flip:false},...leftPlaced.positions,...rightPlaced.positions];
+ return {positions,height,anchorIndex,anchor:anchorTile,turns,width};
+}
 function renderSnake(container,tiles,makeTile,anchorId){
  container.innerHTML="";
  if(!tiles||!tiles.length){const empty=document.createElement("span");empty.className="chain-empty";empty.textContent="ابدأ أول قطعة هنا";container.appendChild(empty);return;}
- const width=Math.max(280,container.clientWidth||340),tileWidth=50,gap=2;
- const sideCapacity=Math.max(1,Math.floor((width-34-(tileWidth+gap))/(2*(tileWidth+gap))));
- let anchorIndex=tiles.findIndex(t=>String(t.id)===String(anchorId));
- if(anchorIndex<0){const doubles=tiles.map((t,i)=>({t,i})).filter(x=>x.t.a===x.t.b).sort((x,y)=>y.t.a-x.t.a);anchorIndex=doubles.length?doubles[0].i:Math.floor((tiles.length-1)/2);}
- const balanced=Math.min(anchorIndex,tiles.length-anchorIndex-1,sideCapacity);
- const leftStart=anchorIndex-balanced,rightEnd=anchorIndex+balanced;
- const layout=document.createElement("div");layout.className="domino-snake-layout";
- const center=document.createElement("div");center.className="domino-snake-center-row";
- const append=(parent,t,vertical=false,flip=false)=>{const node=makeTile(t,vertical);node.dataset.tileId=String(t.id);node.classList.add("domino-snake-piece");if(flip)node.classList.add("snake-flipped");parent.appendChild(node);return node;};
- tiles.slice(leftStart,anchorIndex).forEach(t=>append(center,t));
- const anchor=append(center,tiles[anchorIndex]);anchor.classList.add("domino-snake-anchor");
- tiles.slice(anchorIndex+1,rightEnd+1).forEach(t=>append(center,t));
- layout.appendChild(center);
- const leftProgress=tiles.slice(0,leftStart).reverse();
- const rightProgress=tiles.slice(rightEnd+1);
- const overflow=document.createElement("div");overflow.className="domino-snake-overflow";
- const buildBranch=(items,side)=>{
-  const branch=document.createElement("div");branch.className="domino-snake-branch "+side;
-  for(let offset=0,rowIndex=0;offset<items.length;offset+=sideCapacity,rowIndex++){
-   const row=document.createElement("div");row.className="domino-snake-row "+side+"-row";
-   const chunk=items.slice(offset,offset+sideCapacity);
-   const reverse=side==="left"?(rowIndex%2===0):(rowIndex%2===1);
-   if(reverse)row.classList.add("reverse");
-   chunk.forEach((t,i)=>append(row,t,i===0,rowIndex%2===1));
-   branch.appendChild(row);
-  }
-  return branch;
- };
- const leftBranch=buildBranch(leftProgress,"left"),rightBranch=buildBranch(rightProgress,"right");
- overflow.append(leftBranch,rightBranch);if(leftProgress.length||rightProgress.length)layout.appendChild(overflow);
+ const width=Math.max(280,(container.clientWidth||340)-18);
+ const result=calculateSnakeLayout(tiles,anchorId,width);
+ const layout=document.createElement("div");layout.className="domino-snake-layout";layout.style.position="relative";layout.style.width="100%";layout.style.height=result.height+"px";layout.style.minHeight=result.height+"px";layout.style.direction="ltr";
+ result.positions.forEach(p=>{
+  const node=makeTile(p.tile,!!p.vertical);node.dataset.tileId=String(p.tile.id);node.classList.add("domino-snake-piece");
+  node.style.position="absolute";node.style.left=p.x+"px";node.style.top=p.y+"px";node.style.transform="translate(-50%,-50%)"+(p.flip?" rotate(180deg)":"");node.style.zIndex=p.vertical?"2":"1";
+  if(p.anchor)node.classList.add("domino-snake-anchor");
+  layout.appendChild(node);
+ });
  container.appendChild(layout);
  const all=container.querySelectorAll(".domino-snake-piece");
  const leftNode=[...all].find(n=>n.dataset.tileId===String(tiles[0].id));
@@ -46,24 +69,11 @@ function showGhostSlots(stage,layer,ends,onChoose){
  const first=stage.querySelector("[data-chain-end~=left]"),last=stage.querySelector("[data-chain-end~=right]");if(!first||!last){layer.hidden=true;return;}
  layer.hidden=false;
  const stageRect=stage.getBoundingClientRect(),firstRect=first.getBoundingClientRect(),lastRect=last.getBoundingClientRect();
- const positions={
-  left:{x:firstRect.left-stageRect.left-13,y:firstRect.top-stageRect.top+firstRect.height/2-16},
-  right:{x:lastRect.right-stageRect.left-13,y:lastRect.top-stageRect.top+lastRect.height/2-16}
- };
- ["left","right"].forEach(end=>{
-  const b=document.createElement("button");b.type="button";b.className="domino-ghost-slot";b.dataset.dominoEnd=end;
-  b.setAttribute("aria-label",end==="left"?"خانة بداية السلسلة":"خانة نهاية السلسلة");
-  b.textContent="＋";b.style.left=Math.max(0,positions[end].x)+"px";b.style.top=Math.max(0,positions[end].y)+"px";
-  b.addEventListener("click",()=>onChoose(end));layer.appendChild(b);
- });
+ const positions={left:{x:firstRect.left-stageRect.left-13,y:firstRect.top-stageRect.top+firstRect.height/2-16},right:{x:lastRect.right-stageRect.left-13,y:lastRect.top-stageRect.top+lastRect.height/2-16}};
+ ["left","right"].forEach(end=>{const b=document.createElement("button");b.type="button";b.className="domino-ghost-slot";b.dataset.dominoEnd=end;b.setAttribute("aria-label",end==="left"?"خانة بداية السلسلة":"خانة نهاية السلسلة");b.textContent="＋";b.style.left=Math.max(0,positions[end].x)+"px";b.style.top=Math.max(0,positions[end].y)+"px";b.addEventListener("click",()=>onChoose(end));layer.appendChild(b);});
 }
 function resetStats(){const btn=$("dominoStatsToggle"),box=$("dominoPipStats");if(!btn||!box)return;box.hidden=true;btn.setAttribute("aria-expanded","false");btn.textContent="▦";btn.setAttribute("aria-label","إظهار إحصاء الأرقام");}
-function bindStats(){
- const btn=$("dominoStatsToggle"),box=$("dominoPipStats");
- if(!btn||!box||btn.dataset.bound)return;
- btn.dataset.bound="1";
- btn.addEventListener("click",()=>{box.hidden=!box.hidden;btn.setAttribute("aria-expanded",String(!box.hidden));btn.textContent=box.hidden?"▦":"×";});
-}
+function bindStats(){const btn=$("dominoStatsToggle"),box=$("dominoPipStats");if(!btn||!box||btn.dataset.bound)return;btn.dataset.bound="1";btn.addEventListener("click",()=>{box.hidden=!box.hidden;btn.setAttribute("aria-expanded",String(!box.hidden));btn.textContent=box.hidden?"▦":"×";});}
 document.addEventListener("DOMContentLoaded",bindStats);bindStats();
-window.ZakiDominoUI={renderSnake,showGhostSlots,resetStats};
+window.ZakiDominoUI={renderSnake,showGhostSlots,resetStats,calculateSnakeLayout};
 })();
