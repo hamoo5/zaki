@@ -61,7 +61,7 @@ async function joinLive(info){
  gameOpened=false;
  $("liveChatMessages").innerHTML="";$("liveChatInput").value="";
  liveChannel=sb.channel("zaki-live-"+info.match_id,{config:{private:true,broadcast:{self:false},presence:{key:String(playerId)}}});
- liveChannel.on("presence",{event:"sync"},()=>{const count=Object.keys(liveChannel.presenceState()).length;$("liveMatchState").textContent=count>=2?"المنافس متصل — المباراة مباشرة":"بانتظار اتصال المنافس…";if(count>=2&&!gameOpened){gameOpened=true;openGame(info.game);closeModal();}if(info.status==="active"&&count>=2)liveChannel.send({type:"broadcast",event:"match-ready",payload:{game:info.game}});});
+ liveChannel.on("presence",{event:"sync"},()=>{const count=Object.keys(liveChannel.presenceState()).length;$("liveMatchState").textContent=count>=2?"المنافس متصل — المباراة مباشرة":"بانتظار اتصال المنافس…";if(typeof window.onZakiPresenceUpdate==="function")window.onZakiPresenceUpdate();if(count>=2&&!gameOpened){gameOpened=true;openGame(info.game);closeModal();}if(info.status==="active"&&count>=2)liveChannel.send({type:"broadcast",event:"match-ready",payload:{game:info.game}});});
  liveChannel.on("broadcast",{event:"match-chat"},({payload})=>{if(payload&&payload.sender!==String(playerId))addLiveMessage(payload.alias,payload.text,false);});
  liveChannel.on("broadcast",{event:"game-action"},({payload})=>{if(payload&&payload.sender!==String(playerId)&&typeof window.onZakiLiveAction==="function")window.onZakiLiveAction(payload);});
  liveChannel.on("broadcast",{event:"match-ready"},()=>{$("liveMatchState").textContent="اللاعبان متصلان — جاهزون للعب.";});
