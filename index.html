@@ -54,12 +54,12 @@
         </button>
       </div>
       <section class="club-online">
-        <div class="club-online-heading"><span>♛ ساحة المنافسة</span><small>قريباً — اللعب المباشر</small></div>
+        <div class="club-online-heading"><span>♛ ساحة المنافسة</span><small>منافسات مباشرة · لاعب ضد لاعب</small></div>
         <div class="club-actions">
           <button type="button" id="randomOpponentButton" class="royal-action gold-action"><b>🎲 ابحث عن منافس عشوائي</b><small>انضم إلى طاولة وانتظر لاعباً آخر</small></button>
           <button type="button" id="createRoomButton" class="royal-action outline-action"><b>⚔️ أنشئ غرفة خاصة</b><small>شارك رابط دعوتك مع صديق</small></button>
         </div>
-        <p class="club-online-note">المباريات الحالية ضد الكمبيوتر. نجهّز المطابقة والغرف المباشرة قبل فتحها للجميع.</p>
+        <p class="club-online-note">اختر اللعبة، وابحث عن لاعب أو أنشئ طاولة خاصة بدعوة.</p>
       </section>
       <section class="seo-section club-seo" aria-labelledby="how-to-play-title">
         <div class="seo-heading"><span class="section-kicker">تقاليد النادي</span><h2 id="how-to-play-title">مرحباً بك على طاولات ذكي</h2><p>اختر لعبتك المفضلة، تعرّف على قواعدها، وابدأ منافسة هادئة تليق بمحبي الألعاب الكلاسيكية.</p></div>
@@ -98,6 +98,7 @@
     </section>
 
     <section id="aiGameScreen" class="screen ai-game-screen">
+      <div id="liveMatchBar" class="live-match-bar" hidden><div class="live-match-head"><span id="liveMatchTitle">مباراة مباشرة</span><button id="liveMatchLeave" type="button">مغادرة المباراة</button></div><div id="liveMatchState" class="live-match-state">متصل بالمنافس</div><div class="live-chat-messages" id="liveChatMessages"></div><form id="liveChatForm" class="live-chat-form"><input id="liveChatInput" maxlength="120" placeholder="رسالة لمنافسك..." autocomplete="off"><button type="submit">إرسال</button></form></div>
       <div class="ai-game-top"><button id="aiBackButton" class="icon-btn" aria-label="العودة">→</button><div><b id="aiGameTitle">الشطرنج</b><small>منافسة ضد الكمبيوتر</small></div><button id="aiRestartButton" class="secondary-mini">لعبة جديدة</button></div>
       <div id="chessPanel" class="ai-panel">
         <div class="ai-status" id="chessStatus">دورك — أنت الأبيض</div>
@@ -147,6 +148,8 @@
     <form id="chatForm" class="chat-form"><input id="chatInput" maxlength="180" autocomplete="off" placeholder="اكتب رسالة قصيرة..." aria-label="رسالة الشات"><button type="submit" aria-label="إرسال">إرسال</button></form>
     <small class="chat-footnote">الرسائل مؤقتة — آخر 30 رسالة في الجلسة فقط.</small>
   </aside>
+
+  <div id="onlineModal" class="online-modal" hidden aria-hidden="true"><div class="online-modal-backdrop" data-online-close></div><section class="online-modal-card" role="dialog" aria-modal="true" aria-labelledby="onlineModalTitle"><button type="button" class="online-modal-close" data-online-close aria-label="إغلاق">×</button><span class="online-modal-kicker">THE ROYAL TABLE</span><h2 id="onlineModalTitle">اختر طاولتك</h2><p id="onlineModalDesc">حدد اللعبة التي ترغب في منافستها.</p><div class="online-game-choices"><button type="button" data-online-game="chess">♟ <b>الشطرنج</b></button><button type="button" data-online-game="domino">▥ <b>الدومينو</b></button><button type="button" data-online-game="backgammon">⚄ <b>الطاولة</b></button></div><div id="onlineModalStatus" class="online-modal-status" aria-live="polite">اختر لعبة للمتابعة.</div><div id="onlineModalActions" class="online-modal-actions" hidden><button type="button" id="onlineCancel" class="online-secondary">إلغاء الانتظار</button><button type="button" id="onlineShareInvite" class="online-primary" hidden>مشاركة الدعوة على واتساب</button><button type="button" id="onlineCopyInvite" class="online-secondary" hidden>نسخ الرابط</button></div></section></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
@@ -154,5 +157,6 @@
   <script src="ai-games.js"></script>
   <script src="backgammon.js"></script>
   <script src="community.js"></script>
+  <script src="online.js"></script>
 </body>
 </html>
