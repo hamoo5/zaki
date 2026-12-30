@@ -71,7 +71,7 @@ async function applyAction(action,tileId=null,end=null){
   console.warn("domino action",e);
   if(e.message==="round_transition_wait"){clearTimeout(roundTimer);roundTimer=setTimeout(()=>applyAction("next_round"),300);}
   else if(["not_your_turn","move_available","match_not_playing"].includes(e.message))start();
-  else showToast(({illegal_move:"النقلة دي غير قانونية.",illegal_end:"المكان ده مش متاح.",choose_end:"اختار مكان القطعة.",turn_not_expired:"لسه وقت الدور ما انتهيش."})[e.message]||"تعذر تنفيذ النقلة. بنحدّث حالة الطاولة…");
+  else{if(action==="auto_draw"){autoDrawKey="";setTimeout(()=>{if(ownTurn())paint();},650);}if(e.message==="turn_not_expired"){timeoutKey="";setTimeout(tick,450);}showToast(({illegal_move:"النقلة دي غير قانونية.",illegal_end:"المكان ده مش متاح.",choose_end:"اختار مكان القطعة.",turn_not_expired:"لسه وقت الدور ما انتهيش."})[e.message]||"تعذر تنفيذ النقلة. بنحدّث حالة الطاولة…");}
  }finally{busy=false;}
 }
 function chooseTile(t){if(!ownTurn())return;const e=endsFor(t);if(!e.left&&!e.right)return;if(e.left&&e.right&&state.chain.length){selected=t;paint();$("dominoHelp").textContent="اختار الخانة المضيئة عند أحد طرفي السلسلة.";return;}applyAction("place",t.id,e.left?"left":"right");}
