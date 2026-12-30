@@ -58,6 +58,7 @@ function addLiveMessage(name,text,self=false){
 }
 async function joinLive(info){
  if(liveChannel)return;
+ gameOpened=false;
  liveChannel=sb.channel("zaki-live-"+info.match_id,{config:{private:true,broadcast:{self:false},presence:{key:String(playerId)}}});
  liveChannel.on("presence",{event:"sync"},()=>{const count=Object.keys(liveChannel.presenceState()).length;$("liveMatchState").textContent=count>=2?"المنافس متصل — المباراة مباشرة":"بانتظار اتصال المنافس…";if(count>=2&&!gameOpened){gameOpened=true;openGame(info.game);closeModal();}if(info.status==="active"&&count>=2)liveChannel.send({type:"broadcast",event:"match-ready",payload:{game:info.game}});});
  liveChannel.on("broadcast",{event:"match-chat"},({payload})=>{if(payload&&payload.sender!==String(playerId))addLiveMessage(payload.alias,payload.text,false);});
