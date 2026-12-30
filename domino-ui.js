@@ -38,12 +38,12 @@ function renderSnake(container,tiles,makeTile,anchorId){
  const leftNode=[...all].find(n=>n.dataset.tileId===String(tiles[0].id));
  const rightNode=[...all].find(n=>n.dataset.tileId===String(tiles[tiles.length-1].id));
  if(leftNode)leftNode.dataset.chainEnd="left";
- if(rightNode)rightNode.dataset.chainEnd="right";
+ if(rightNode)rightNode.dataset.chainEnd=rightNode===leftNode?"left right":"right";
 }
 function showGhostSlots(stage,layer,ends,onChoose){
  layer.innerHTML="";
  if(!stage||!layer||!ends||!ends.left||!ends.right){if(layer)layer.hidden=true;return;}
- const first=stage.querySelector("[data-chain-end=left]"),last=stage.querySelector("[data-chain-end=right]");if(!first||!last){layer.hidden=true;return;}
+ const first=stage.querySelector("[data-chain-end~=left]"),last=stage.querySelector("[data-chain-end~=right]");if(!first||!last){layer.hidden=true;return;}
  layer.hidden=false;
  const stageRect=stage.getBoundingClientRect(),firstRect=first.getBoundingClientRect(),lastRect=last.getBoundingClientRect();
  const positions={
