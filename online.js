@@ -62,7 +62,7 @@ async function joinLive(info){
  $("liveChatMessages").innerHTML="";$("liveChatInput").value="";
  liveChannel=sb.channel("zaki-live-"+info.match_id,{config:{private:true,broadcast:{self:false},presence:{key:String(playerId)}}});
  liveChannel.on("presence",{event:"sync"},()=>{const count=Object.keys(liveChannel.presenceState()).length;$("liveMatchState").textContent=count>=2?"المنافس متصل — المباراة مباشرة":"بانتظار اتصال المنافس…";if(typeof window.onZakiPresenceUpdate==="function")window.onZakiPresenceUpdate();if(count>=2&&!gameOpened){gameOpened=true;openGame(info.game);closeModal();}if(info.status==="active"&&count>=2)liveChannel.send({type:"broadcast",event:"match-ready",payload:{game:info.game}});});
- liveChannel.on("broadcast",{event:"match-chat"},({payload})=>{if(payload&&payload.sender!==String(playerId))addLiveMessage(payload.alias,payload.text,false);});
+ liveChannel.on("broadcast",{event:"match-chat"},({payload})=>{if(payload&&payload.sender!==String(playerId)){if(info.game==="domino"&&typeof window.onZakiDominoChat==="function")window.onZakiDominoChat({name:payload.alias||"المنافس",text:payload.text});else addLiveMessage(payload.alias,payload.text,false);}});
  liveChannel.on("broadcast",{event:"game-action"},({payload})=>{if(payload&&payload.sender!==String(playerId)&&typeof window.onZakiLiveAction==="function")window.onZakiLiveAction(payload);});
  liveChannel.on("broadcast",{event:"match-ready"},()=>{$("liveMatchState").textContent="اللاعبان متصلان — جاهزون للعب.";});
  liveChannel.subscribe(async s=>{
@@ -80,6 +80,7 @@ async function joinLive(info){
   send:async(event,payload)=>{if(!liveChannel)return false;const res=await liveChannel.send({type:"broadcast",event,payload:{...payload,sender:String(playerId)}});return res==="ok"||res?.status==="ok";},
   leave:async()=>{if(liveChannel)await sb.removeChannel(liveChannel);liveChannel=null;matchInfo=null;$("liveMatchBar").hidden=true;try{await sb.rpc("zaki_matchmaking_leave");}catch(e){console.warn("leave match:",e);}},
   isActive:()=>!!liveChannel,
+  sendChat:async text=>{if(!liveChannel)return false;const clean=String(text||"").trim().slice(0,120);if(!clean)return false;const r=await liveChannel.send({type:"broadcast",event:"match-chat",payload:{sender:String(playerId),alias:alias(),text:clean,at:Date.now()}});return r==="ok"||r?.status==="ok";},
   opponent:()=>{if(!liveChannel||!matchInfo)return null;const entries=Object.values(liveChannel.presenceState()).flat();return entries.find(x=>String(x.slot)!==String(matchInfo.player_slot))||null;}
  };
 }
